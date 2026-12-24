@@ -1,6 +1,7 @@
 {{- /* Optional reading libraries never load on directories, about or friend pages. */ -}}
 {{- $features := partial "assets/page-features.html" . -}}
-{{- $runtime := resources.Get "js/stellar.js" | minify | fingerprint -}}
+{{- $migration := resources.Get "js/reading-migration.js" | resources.ExecuteAsTemplate "js/migrate.js" hugo.Data.readingMigration -}}
+{{- $runtime := slice $migration (resources.Get "js/stellar.js") | resources.Concat "js/stellar-runtime.js" | minify | fingerprint -}}
 <script src="{{ $runtime.RelPermalink }}" integrity="{{ $runtime.Data.Integrity }}" defer></script>
 {{- if $features.reader -}}
   {{- $reader := resources.Get "js/reader.js" | minify | fingerprint -}}
@@ -18,20 +19,6 @@
         const Lightbox = (await safeImport({{ $lightbox }}, {{ $lightboxIntegrity }})).default;
         new Lightbox({gallery: ".article-entry", children: "a.article-gallery-item", pswpModule: () => safeImport({{ $viewer }}, {{ $viewerIntegrity }})}).init();
       } catch (error) { console.warn("图片预览未能加载，仍可打开原图。", error); }
-    }, {once: true});
-  </script>
-{{- end -}}
-{{- if and $features.math .Site.Params.math.katex.enable -}}
-  {{- partial "helpers/cdnJs.html" (dict "name" "katex" "ctx" . "defer" true) -}}
-  {{- partial "helpers/cdnJs.html" (dict "name" "katex_auto_render" "ctx" . "defer" true) -}}
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      if (!window.renderMathInElement) return;
-      renderMathInElement(document.querySelector("article"), {delimiters: [
-        {left: "$$", right: "$$", display: true}, {left: "\\[", right: "\\]", display: true},
-        {left: "$", right: "$", display: false}, {left: "\\(", right: "\\)", display: false}
-      ]});
-      window.katexTagOverflowHandler?.();
     }, {once: true});
   </script>
 {{- end -}}

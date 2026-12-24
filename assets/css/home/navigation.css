@@ -1,0 +1,65 @@
+html.landing {scroll-padding-top:var(--nav-height)}
+@media(prefers-reduced-motion:no-preference) {
+  html.landing {scroll-behavior:smooth}
+}
+.landing #header-nav.over-sky.is-scrolled {
+  background:linear-gradient(#040b1cf0,#09162dda); border-color:#9ed5de30;
+  backdrop-filter:blur(14px);
+}
+.landing #header-nav:not(.over-sky) {box-shadow:0 6px 26px #040b1c08}
+.orbit-hero::after {
+  content:""; position:absolute; inset:auto 0 0; height:clamp(170px,38svh,520px);
+  pointer-events:none; opacity:var(--dawn,0);
+  background:linear-gradient(transparent,var(--horizon));
+}
+.hero-copy:focus-within,.hero-foot:focus-within {opacity:1!important; z-index:1}
+.hero-foot.is-faded,.hero-copy.is-faded {pointer-events:none}
+.hero-copy.is-faded:focus-within,.hero-foot.is-faded:focus-within {pointer-events:auto}
+.section-nav {
+  --rail:var(--stellar-muted); --current:var(--stellar-primary-strong);
+  position:fixed; z-index:15; top:50%; right:clamp(16px,2.15vw,46px); translate:0 -50%;
+  display:grid; justify-items:end; gap:18px;
+}
+.section-nav.on-sky {--rail:#deecff; --current:var(--glow); filter:drop-shadow(0 1px 5px #02081b)}
+.section-nav a {
+  position:relative; display:flex; align-items:center; justify-content:flex-end; gap:12px;
+  min-height:44px; width:54px; padding-right:7px; color:var(--rail);
+}
+.section-nav b {font:12px var(--mono); letter-spacing:.08em; opacity:.78}
+.section-nav span {
+  position:absolute; right:calc(100% + 4px); white-space:nowrap; opacity:0;
+  padding:6px 10px; pointer-events:none; color:var(--stellar-text); background:var(--surface);
+  font:13px var(--sans); border-radius:3px; box-shadow:0 2px 15px #09132812;
+}
+.section-nav.on-sky span {background:#07132aed; color:white}
+.section-nav a::before {
+  position:absolute; content:""; width:1px; height:32px; right:11px;
+  top:calc(50% + 15px);
+  background:linear-gradient(to bottom,var(--current) var(--fill,0%),color-mix(in srgb,var(--rail) 32%,transparent) 0);
+}
+.section-nav a:last-child::before {display:none}
+.section-nav a::after {
+  content:""; rotate:45deg; width:7px; height:7px; border:1px solid currentColor; opacity:.75
+}
+.section-nav a:is([aria-current],:hover,:focus-visible) {color:var(--current)}
+.section-nav a:is([aria-current],:hover,:focus-visible)::after {
+  background:currentColor; box-shadow:0 0 10px color-mix(in srgb,currentColor 54%,transparent); opacity:1;
+}
+.section-nav a:is([aria-current],:hover,:focus-visible) b {opacity:1}
+.section-nav a:is(:hover,:focus-visible) span {opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  .landing:has(.intro[open]) .section-nav {opacity:0; transform:translateX(8px)}
+  .landing:not(:has(.intro[open])) .section-nav {
+    transition:opacity .6s ease-out,transform .7s cubic-bezier(.22,.72,.22,1);
+  }
+  .section-nav a,.section-nav span,.section-nav a::after {transition:color .25s,opacity .25s,background-color .25s,box-shadow .25s}
+}
+@media(max-width:959px),(max-height:540px) {
+  .section-nav {display:none}
+}
+@media(max-width:1050px) {
+  .section-nav {right:8px}
+}
+@media (scripting:none) {
+  .landing #header-nav.over-sky {background:#050c1e}
+}

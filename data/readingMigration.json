@@ -1,0 +1,214 @@
+{
+  "graph/01_图的定义和术语/": [
+    [
+      0,
+      "data-structures/graph/terms"
+    ]
+  ],
+  "graph/02_图的存储结构/": [
+    [
+      0,
+      "data-structures/graph/storage"
+    ]
+  ],
+  "graph/03_图的遍历/": [
+    [
+      0,
+      "data-structures/graph/traversal"
+    ]
+  ],
+  "graph/04_最小生成树基本概念和性质/": [
+    [
+      0,
+      "algorithms/graph/mst"
+    ]
+  ],
+  "graph/05_最小生成树的prim算法/": [
+    [
+      0,
+      "algorithms/graph/prim"
+    ]
+  ],
+  "graph/06_最小生成树的kruskal算法/": [
+    [
+      0,
+      "algorithms/graph/kruskal"
+    ]
+  ],
+  "graph/07_并查集/": [
+    [
+      0,
+      "data-structures/advanced/dsu"
+    ]
+  ],
+  "graph/08_aov-活动网络/": [
+    [
+      0,
+      "algorithms/graph/topological"
+    ]
+  ],
+  "graph/09_aoe-活动网络/": [
+    [
+      0,
+      "algorithms/graph/critical-path"
+    ]
+  ],
+  "graph/10_最短路径问题/": [
+    [
+      0,
+      "algorithms/graph/dijkstra"
+    ]
+  ],
+  "sort/00_index/": [
+    [
+      0,
+      "algorithms/sorting/overview"
+    ]
+  ],
+  "sort/01_insertion-sort/": [
+    [
+      0,
+      "algorithms/sorting/insertion"
+    ]
+  ],
+  "sort/02_binary-inseretion-sort/": [
+    [
+      0,
+      "algorithms/sorting/binary-insertion"
+    ]
+  ],
+  "sort/03_shell-sort/": [
+    [
+      0,
+      "algorithms/sorting/shell"
+    ]
+  ],
+  "sort/04_bubble-sort/": [
+    [
+      0,
+      "algorithms/sorting/bubble"
+    ]
+  ],
+  "sort/05_quick-sort/": [
+    [
+      0,
+      "algorithms/sorting/quick"
+    ]
+  ],
+  "sort/06_simple-selection-sort/": [
+    [
+      0,
+      "algorithms/sorting/selection"
+    ]
+  ],
+  "sort/07_heap-sort/": [
+    [
+      0,
+      "algorithms/sorting/heap"
+    ]
+  ],
+  "sort/08_merge-sort/": [
+    [
+      0,
+      "algorithms/sorting/merge"
+    ]
+  ],
+  "算法思想/00_index/": [
+    [
+      0,
+      "algorithms/basics/intro"
+    ]
+  ],
+  "算法思想/01_递归/": [
+    [
+      0,
+      "algorithms/divide/recursion"
+    ],
+    [
+      0.1798,
+      "algorithms/divide/factorial"
+    ],
+    [
+      0.33206,
+      "algorithms/dp/fibonacci"
+    ],
+    [
+      0.56695,
+      "algorithms/backtracking/permutations"
+    ]
+  ],
+  "算法思想/02_分治/": [
+    [
+      0,
+      "algorithms/divide/principles"
+    ]
+  ],
+  "算法思想/03_分治的应用/": [
+    [
+      0,
+      "algorithms/search/binary"
+    ],
+    [
+      0.17103,
+      "algorithms/divide/multiply"
+    ],
+    [
+      0.45189,
+      "algorithms/divide/partition"
+    ],
+    [
+      0.67027,
+      "algorithms/divide/selection"
+    ]
+  ],
+  "算法思想/04_贪心算法/": [
+    [
+      0,
+      "algorithms/greedy/principles"
+    ],
+    [
+      0.08734,
+      "algorithms/greedy/activity"
+    ],
+    [
+      0.37219,
+      "algorithms/greedy/fractional"
+    ],
+    [
+      0.57178,
+      "algorithms/greedy/loading"
+    ],
+    [
+      0.7857,
+      "algorithms/greedy/scheduling"
+    ]
+  ],
+  "算法思想/05_动态规划/": [
+    [
+      0,
+      "algorithms/dp/principles"
+    ]
+  ],
+  "算法思想/06_动态规划的应用/": [
+    [
+      0,
+      "algorithms/dp/fibonacci"
+    ],
+    [
+      0.04943,
+      "algorithms/dp/matrix-chain"
+    ],
+    [
+      0.31166,
+      "algorithms/dp/lcs"
+    ],
+    [
+      0.56922,
+      "algorithms/dp/knapsack"
+    ],
+    [
+      0.73742,
+      "algorithms/dp/optimal-bst"
+    ]
+  ]
+}

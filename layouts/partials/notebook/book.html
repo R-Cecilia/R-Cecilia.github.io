@@ -1,0 +1,11 @@
+{{- /* Resolve the top-level notebook (a direct child of its section) for any page under it. */ -}}
+{{- $root := .FirstSection -}}
+{{- $book := "" -}}
+{{- if eq .Parent.RelPermalink $root.RelPermalink -}}
+  {{- $book = . -}}
+{{- else -}}
+  {{- range .Ancestors -}}
+    {{- if and (not $book) (eq .Parent.RelPermalink $root.RelPermalink) -}}{{- $book = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $book -}}

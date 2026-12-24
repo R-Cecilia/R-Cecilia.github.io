@@ -1,21 +1,41 @@
-{{- $book := .CurrentSection -}}
-{{- $chapters := slice $book -}}
-{{- range $book.RegularPages.ByWeight -}}{{- $chapters = $chapters | append . -}}{{- end -}}
+{{- $group := .CurrentSection -}}
+{{- $book := partial "notebook/book.html" . -}}
+{{- $pages := partial "notebook/order.html" $book -}}
+{{- $index := -1 -}}
+{{- range $i, $page := $pages -}}{{- if eq $page.RelPermalink $.RelPermalink -}}{{- $index = $i -}}{{- end -}}{{- end -}}
+{{- $prev := "" -}}
+{{- $next := "" -}}
+{{- if ge $index 0 -}}
+  {{- if gt $index 0 -}}{{- $prev = index $pages (sub $index 1) -}}{{- end -}}
+  {{- if lt $index (sub (len $pages) 1) -}}{{- $next = index $pages (add $index 1) -}}{{- end -}}
+{{- end -}}
 <div class="stellar-article-shell notebook-reader">
-  <article class="h-entry article">
+  <article class="h-entry article" data-book="{{ $book.RelPermalink }}" data-page="{{ .RelPermalink }}">
     <header class="notebook-heading">
-      <nav class="notebook-breadcrumb" aria-label="面包屑"><a href="{{ "" | relLangURL }}">主页</a><span>/</span><a href="{{ "notes/" | relLangURL }}">笔记</a><span>/</span><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></nav>
-      <div class="notebook-meta">{{ if not .Lastmod.IsZero }}更新于 <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format .Site.Params.dateFormat }}</time><span>·</span>{{ end }}{{ .ReadingTime }} 分钟阅读</div>
-      <h1 class="p-name">{{ if .IsSection }}0. {{ $book.Params.notebook_title | default $book.Title }} · 总览{{ else }}{{ .Title }}{{ end }}</h1>
+      <nav class="notebook-breadcrumb" aria-label="面包屑">
+        <a href="{{ "" | relLangURL }}#notebooks">笔记库</a><span>/</span><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a>
+        {{- if ne $group.RelPermalink $book.RelPermalink }}<span>/</span><a href="{{ $group.RelPermalink }}">{{ $group.Title }}</a>{{ end -}}
+        <span>/</span><span>{{ printf "%02d" .Weight }}</span>
+      </nav>
+      <button type="button" hidden class="focus-toggle" aria-pressed="false">专注阅读</button>
+      <h1 class="p-name">{{ .Title }}</h1>
+      <div class="notebook-meta">{{ partial "ui-icon.html" "clock" }}{{ if not .Lastmod.IsZero }}更新于 <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format .Site.Params.dateFormat }}</time><span>·</span>{{ end }}{{ .ReadingTime }} 分钟阅读</div>
     </header>
-    <div class="e-content article-entry">{{ .Content }}</div>
-    <nav class="reading-nav notebook-pagination" aria-label="章节翻页">
-      {{- range $index, $chapter := $chapters -}}
-        {{- if eq $.RelPermalink $chapter.RelPermalink -}}
-          <div>{{ if gt $index 0 }}{{ with index $chapters (sub $index 1) }}<a href="{{ .RelPermalink }}"><small>← 上一章</small><span>{{ if .IsSection }}0. 总览与学习路线{{ else }}{{ .Title }}{{ end }}</span></a>{{ end }}{{ end }}</div>
-          <div>{{ if lt $index (sub (len $chapters) 1) }}{{ with index $chapters (add $index 1) }}<a href="{{ .RelPermalink }}"><small>下一章 →</small><span>{{ .Title }}</span></a>{{ end }}{{ end }}</div>
+    {{ if and .Site.Params.toc (ne .Params.toc false) .Fragments.Headings }}
+      <details class="inline-contents"><summary>本页目录</summary></details>
+    {{ end }}
+    <div class="e-content article-entry">{{ partial "notebook/body.html" . }}</div>
+    {{ partial "notebook/related.html" . }}
+    <nav class="reading-nav notebook-pagination" aria-label="文章翻页">
+      <div>{{ with $prev }}<a href="{{ .RelPermalink }}"><small>← 上一篇</small><span>{{ if .Weight }}{{ .Weight }}. {{ end }}{{ .Title }}</span></a>{{ end }}</div>
+      <div>
+        {{- with $next -}}
+          <a href="{{ .RelPermalink }}"><small>下一篇 →</small><span>{{ if .Weight }}{{ .Weight }}. {{ end }}{{ .Title }}</span></a>
         {{- end -}}
-      {{- end -}}
+      </div>
     </nav>
   </article>
+  {{ if and .Site.Params.toc (ne .Params.toc false) .Fragments.Headings }}
+  <aside class="orbit-toc" aria-label="本页目录"><strong>本页目录 <output class="toc-position" aria-live="off"></output></strong>{{ .TableOfContents }}</aside>
+  {{ end }}
 </div>

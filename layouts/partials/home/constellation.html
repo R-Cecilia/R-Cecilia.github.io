@@ -1,0 +1,36 @@
+{{/* The curved light follows the same path in the foreground and the soft bloom. */}}
+<div class="chapter-sky" aria-hidden="true">
+  <svg viewBox="0 0 1440 820" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="orbit-light" x1="0" y1="0" x2="1" y2=".1">
+        <stop stop-color="var(--ice)"/><stop offset=".25" stop-color="var(--air)" stop-opacity=".06"/>
+        <stop offset=".48" stop-color="var(--ice)" stop-opacity=".22"/><stop offset=".72" stop-color="var(--ray)"/>
+        <stop offset=".9" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--ice)"/>
+      </linearGradient>
+      <linearGradient id="orbit-silk" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="var(--air)" stop-opacity="0"/><stop offset=".52" stop-color="var(--ice)" stop-opacity=".08"/>
+        <stop offset=".76" stop-color="var(--ray)" stop-opacity=".52"/><stop offset="1" stop-color="var(--ice)" stop-opacity="0"/>
+      </linearGradient>
+      <path id="orbit-main" pathLength="1" d="M-30 575C307 750 829 18 1490 165"/>
+      <path id="orbit-ribbon" d="M460 348Q1082 97 1530 169C1320 196 1155 74 875 220T460 348Z"/>
+    </defs>
+    <g class="sky-trails">
+      <use href="#orbit-ribbon" fill="url(#orbit-silk)" opacity=".52"/>
+      <use href="#orbit-main" stroke="url(#orbit-light)" stroke-width="9" opacity=".35" class="orbit-haze"/>
+      <use href="#orbit-main" stroke="url(#orbit-light)" stroke-width="1.25" class="orbit-trace"/>
+      <g stroke="url(#orbit-light)" stroke-linecap="round">
+        <use href="#orbit-main" transform="translate(0 -5)" stroke-dasharray=".0001 .011 .0004 .017 .0003 .006" stroke-width="2"/>
+        <use href="#orbit-main" transform="translate(0 6)" stroke-dasharray=".0001 .019 .0001 .013" opacity=".8"/>
+        <use href="#orbit-main" transform="translate(0 -12)" stroke-dasharray=".0001 .003 .0001 .008 .0001 .015" opacity=".5"/>
+      </g>
+      <path d="M290 422C780 189 1005 219 1150 140S1360 59 1490 60" stroke="url(#orbit-light)" opacity=".54"/>
+      <path d="M448 360C810 202 1100 104 1470 167" stroke="url(#orbit-light)" stroke-dasharray="1 6" opacity=".8"/>
+      <path d="M-10 285C316 970 1188 908 1520 365" stroke="var(--ice)" opacity=".34"/>
+      <path d="M-60 291C308 924 1110 957 1470 429" stroke="var(--air)" stroke-dasharray="1 7" opacity=".6"/>
+      <path d="M-62 665C244 855 959 820 1510 353" stroke="url(#orbit-light)" opacity=".26"/>
+    </g>
+  </svg>
+  <div class="sky-gems">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{{- /* Goldmark splits display math at blank lines before the passthrough hook runs. */ -}}
+{{- $source := .RawContent -}}
+{{- if and (strings.Contains $source "\\[") (not (strings.Contains $source "{{<")) (not (strings.Contains $source "{{%")) -}}
+  {{- range findRE `(?s)\\\[.*?\\\]` $source -}}
+    {{- if findRE `\r?\n[ \t]*\r?\n` . -}}
+      {{- $joined := replaceRE `\s*\r?\n\s*` " " . -}}
+      {{- $source = replace $source . (replace $joined "\\sum\\_" "\\sum_") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne $source .RawContent -}}
+  {{- .RenderString (dict "display" "block") $source -}}
+{{- else -}}
+  {{- .Content -}}
+{{- end -}}

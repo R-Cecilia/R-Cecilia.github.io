@@ -1,0 +1,24 @@
+.orbit-trace {stroke-dasharray:1; stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference) {
+  .notebook-card .notebook-link::before {transition:opacity .27s}
+  .home-voyage:not(.motion-off) .in-view .sky-gems i {animation:sky-twinkle 4.6s ease-in-out infinite alternate}
+  .home-voyage:not(.motion-off) .in-view .sky-gems i:nth-child(even) {animation-delay:-3s}
+  .home-voyage:not(.motion-off) .in-view .sky-gems i:nth-child(3n) {animation-duration:6s}
+  .chapter-next svg,.archive-link svg {transition:transform .25s}
+  .chapter-next:hover svg {transform:translateY(4px)}
+  .archive-link:hover svg {transform:translate(3px,-3px)}
+}
+@keyframes sky-twinkle {from {opacity:.35;scale:.8} to {opacity:1;scale:1.08}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-width:768px) {
+  .home-voyage:not(.motion-off) :is(.notebook-card,.notebook-icon,.book-arrow) {
+    transition:transform .32s ease-out;
+  }
+  .home-voyage:not(.motion-off) .notebook-directory:not(.is-list) .notebook-card:hover {
+    transform:translateY(-5px) rotateX(var(--turn-x,0deg)) rotateY(var(--turn-y,0deg));
+  }
+  .home-voyage:not(.motion-off) .notebook-directory:not(.is-list) .notebook-link:hover .notebook-icon {
+    transform:translate(var(--drift-x,0),var(--drift-y,0)) scale(1.035);
+  }
+  .home-voyage:not(.motion-off) .notebook-link:hover .book-arrow {transform:translate(3px,-3px)}
+  .home-voyage:not(.motion-off) .notebook-link:hover .book-orbit {animation:hero-orbit 25s linear infinite}
+}

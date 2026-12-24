@@ -1,0 +1,9 @@
+{{- /* Stable across sorting and article edits. Pin a tone with notebook_color. */ -}}
+{{- $colors := slice "aqua" "gold" "blue" "iris" "jade" "rose" "orange" "lilac" -}}
+{{- $defaults := dict "agent" "aqua" "git" "gold" "python" "blue" -}}
+{{- $key := path.Base (replace .File.Dir "\\" "/") -}}
+{{- $color := .Params.notebook_color | default (index $defaults $key) -}}
+{{- if and (ne $color "ice") (not (in $colors $color)) -}}
+  {{- $color = index $colors (mod (hash.FNV32a $key) (len $colors)) -}}
+{{- end -}}
+{{- return $color -}}

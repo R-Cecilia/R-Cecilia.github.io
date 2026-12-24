@@ -1,0 +1,6 @@
+{{- /* Description fields are plain text in search, metadata and previews. */ -}}
+{{- $text := .Description | default "" -}}
+{{- range slice "\\[" "\\]" "\\(" "\\)" -}}
+  {{- $text = replace $text . "" -}}
+{{- end -}}
+{{- return $text -}}

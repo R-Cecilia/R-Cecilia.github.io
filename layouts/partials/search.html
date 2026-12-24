@@ -1,0 +1,44 @@
+{{- $library := partialCached "notebook/catalog.html" . -}}
+{{- $rows := slice -}}
+{{- $bodies := dict -}}
+{{- range $library.books -}}
+  {{- $rows = $rows | append (dict "url" .RelPermalink "title" .Title "tone" (partial "notebook/tone.html" .) "kind" (cond (eq .Section "courses") "课程" "笔记本") "summary" (partial "notebook/description.html" .)) -}}
+{{- end -}}
+{{- range $library.pages.ByLastmod.Reverse -}}
+  {{- $book := partial "notebook/book.html" . -}}
+  {{- $rows = $rows | append (dict "url" .RelPermalink "title" .Title "kind" "笔记" "tone" (partial "notebook/tone.html" $book) "bookUrl" $book.RelPermalink "book" $book.Title "section" .Parent.Title "summary" (partial "notebook/description.html" .) "keywords" .Keywords) -}}
+  {{- $plain := .Plain -}}
+  {{- if strings.Contains .Content "<math " -}}
+    {{- /* Plain text cannot preserve the rows or stacking of complex formulas. */ -}}
+    {{- $html := partial "notebook/body.html" . -}}
+    {{- range findRE `(?s)<math\b.*?</math>` $html -}}
+      {{- $text := replaceRE "(?s)<annotation[^>]*>.*?</annotation>" "" . | plainify -}}
+      {{- if findRE `<m(table|frac|root|sqrt|underover|over|under)\b` . -}}
+        {{- $text = "［公式］" -}}
+      {{- else if findRE `<msu[bp]\b` . -}}
+        {{- $text = replaceRE "(?s).*<annotation[^>]*>(.*?)</annotation>.*" "$1" . -}}
+        {{- if strings.Contains $text "\\" }}{{ $text = "［公式］" }}{{ end -}}
+      {{- end -}}
+      {{- $html = replace $html . (printf " %s " $text) -}}
+    {{- end -}}
+    {{- $plain = $html | plainify | htmlUnescape -}}
+  {{- end -}}
+  {{- $bodies = merge $bodies (dict .RelPermalink (replaceRE "\\s+" " " $plain)) -}}
+{{- end -}}
+{{- $text := resources.FromString "search/notes.json" ($bodies | jsonify) | fingerprint -}}
+{{- $index := resources.FromString "js/note-index.js" (printf "window.orbitNotes=%s;" ($rows | jsonify)) | fingerprint -}}
+<script src="{{ $index.RelPermalink }}" integrity="{{ $index.Data.Integrity }}" defer></script>
+<dialog class="note-search" aria-label="全站搜索" data-index="{{ $text.RelPermalink }}">
+  <div class="search-line">
+    <input type="search" autofocus aria-label="全站搜索" placeholder="搜索笔记、关键词、正文或页面" role="combobox" aria-controls="search-list" aria-expanded="true" aria-autocomplete="list" autocomplete="off">
+    <button type="button" aria-label="关闭搜索">Esc</button>
+  </div>
+  <nav class="search-nav" aria-label="快速导航">
+    {{- range slice (slice "笔记库" "#notebooks" "book") (slice "知识星图" "knowledge/" "map") (slice "归档" "archives/" "clock") (slice "关于" "about/" "") (slice "友链" "friend/" "") -}}
+      <a href="{{ index . 1 | relLangURL }}">{{ if index . 2 }}{{ partial "ui-icon.html" (index . 2) }}{{ end }}{{ index . 0 }}</a>
+    {{- end -}}
+  </nav>
+  <p role="status"></p>
+  <div class="search-results" id="search-list" role="listbox" aria-label="搜索结果"></div>
+  <footer><span>↑ ↓ 选择 · Enter 打开</span><a href="{{ "archives/" | relLangURL }}">全部归档 →</a></footer>
+</dialog>

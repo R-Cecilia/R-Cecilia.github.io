@@ -1,0 +1,63 @@
+/* Shared chapter typography and spacing */
+.home-section {position:relative; padding:clamp(62px,9svh,134px) 0}
+.section-inner {position:relative; width:var(--home-width); margin:auto}
+.section-heading-home {
+  display:grid; grid-template-columns:max-content 1fr auto; align-items:center;
+  margin-bottom:clamp(32px,5svh,52px);
+}
+.chapter-name {
+  display:block; width:max-content; position:relative; margin-left:-.035em;
+  font:400 clamp(62px,min(6.6vw,10.5svh),110px)/1.04 var(--display);
+  color:var(--stellar-text); letter-spacing:-.043em;
+}
+.chapter-star {position:absolute; width:.265em; height:.265em; left:104%; top:7%}
+.chapter-star::before,.chapter-star::after {content:""; width:100%; background:var(--air)}
+.chapter-star::before,.chapter-star::after,.sky-gems i {
+  position:absolute; aspect-ratio:1;
+  clip-path:polygon(50% 0,59% 34%,66% 41%,100% 50%,66% 59%,59% 66%,50% 100%,41% 66%,34% 59%,0 50%,34% 41%,41% 34%);
+}
+.chapter-star::after {width:50%; top:-16%; left:85%; background:var(--gold)}
+.chapter-title h2 {
+  display:flex; align-items:center; gap:16px; margin:14px 0 0;
+  color:var(--stellar-text); font:500 clamp(22px,1.9vw,30px)/1.35 var(--sans); letter-spacing:.21em;
+}
+.chapter-title b {
+  display:inline-flex; align-items:center; gap:14px;
+  font:500 14px/1 var(--mono); letter-spacing:.1em; color:var(--stellar-primary-strong);
+}
+.chapter-title b::after {content:""; width:40px; height:1px; background:linear-gradient(to right,var(--gold),var(--gold) 58%,transparent)}
+.library-stats {font-size:14px; line-height:1.6; margin-left:20px; color:var(--stellar-muted); letter-spacing:.06em}
+.section-heading-home .chapter-name {grid-column:1/-1; margin-bottom:14px}
+.section-heading-home h2 {margin-block:0}
+.section-heading-home > button,.archive-link {
+  display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:0 4px;
+  color:var(--stellar-text); background:none; border:none; font-size:15px; letter-spacing:.08em;
+}
+.section-heading-home > button {margin-left:auto}
+.section-heading-home > button:hover,.archive-link:hover {color:var(--stellar-primary-strong)}
+.section-heading-home button::before {
+  content:""; width:17px; height:1.5px; margin-right:2px; color:var(--stellar-primary-strong);
+  background:currentColor; box-shadow:0 -5px,0 5px;
+}
+.notebook-library:has(.is-list) button::before {
+  width:6px; height:6px; margin-right:11px; margin-bottom:9px; box-shadow:9px 0,0 9px,9px 9px;
+}
+.chapter-next {display:grid; place-items:center; position:absolute; top:calc(100% + clamp(14px,4svh,56px)); left:50%; translate:-50%; width:48px; height:44px}
+.chapter-next svg {fill:none; stroke:var(--stellar-primary-strong); width:32px; stroke-width:1.5}
+.chapter-next:hover svg {stroke:var(--gold)}
+@media(max-width:959px) {
+  html.landing {--home-width:calc(100% - 64px)}
+}
+@media(max-width:767px) {
+  html.landing {--home-width:calc(100% - 40px)}
+  .home-section {padding:64px 0}
+  .section-heading-home {grid-template-columns:1fr auto; margin-bottom:24px}
+  .section-heading-home .chapter-name {margin-bottom:4px}
+  .chapter-name {font-size:clamp(45px,11.75vw,66px)}
+  .chapter-title h2 {font-size:19px; margin-top:10px; gap:10px}
+  .chapter-title b {font-size:12px; gap:10px}
+  .chapter-title b::after {width:27px}
+  .section-heading-home > button,.archive-link {min-height:44px; gap:8px; font-size:14px; letter-spacing:.04em}
+  .library-stats {display:none}
+  .chapter-next {display:none}
+}

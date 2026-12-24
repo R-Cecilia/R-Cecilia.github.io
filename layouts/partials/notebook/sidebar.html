@@ -1,21 +1,38 @@
-{{- $book := .CurrentSection -}}
-<aside id="sidebar" class="profile-sidebar notebook-sidebar" aria-label="{{ $book.Title }} 章节导航">
+{{- $book := partial "notebook/book.html" . -}}
+{{- $active := .RelPermalink -}}
+<aside id="sidebar" class="profile-sidebar notebook-sidebar" aria-label="{{ $book.Title }} 目录">
   <div class="profile-panel">
     <a class="profile-identity notebook-identity" href="{{ $book.RelPermalink }}">
-      <img src="{{ $book.Params.notebook_icon | default "/images/notebooks/notebook.svg" | relURL }}" alt="" width="44" height="44">
-      <span class="profile-identity-copy"><span class="profile-name">{{ $book.Title }}</span><span class="profile-motto">学习笔记 · {{ len $book.RegularPages }} 章</span></span>
+      {{ partial "notebook/emblem.html" $book }}
+      <span class="profile-identity-copy"><span class="profile-name">{{ $book.Title }}</span><span class="profile-motto">学习笔记 · {{ len $book.RegularPagesRecursive }} 篇</span></span>
     </a>
-    {{- partial "content-switch.html" . -}}
-    <label class="notebook-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" placeholder="搜索本册章节" aria-label="搜索{{ $book.Title }}章节" data-chapter-search></label>
-    <nav class="notebook-chapters" aria-label="章节列表">
+    <label class="notebook-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input type="search" placeholder="搜索本册文章" aria-label="搜索{{ $book.Title }}文章" data-chapter-search></label>
+    <nav id="chapter-list" class="notebook-chapters" aria-label="目录">
       <ol>
-        <li data-chapter-item><a href="{{ $book.RelPermalink }}"{{ if eq .RelPermalink $book.RelPermalink }} aria-current="page"{{ end }}><span class="chapter-number">0.</span><span>总览与学习路线</span></a></li>
+        <li data-chapter-item><a href="{{ $book.RelPermalink }}"{{ if eq $active $book.RelPermalink }} aria-current="page"{{ end }}><span class="chapter-number">00</span><span>总览</span></a></li>
+        {{- range $i, $sub := $book.Sections.ByWeight -}}
+          <li class="chapter-group" data-chapter-group>
+            {{- if $sub.RegularPages -}}
+              <button hidden class="chapter-fold" type="button" aria-controls="chapters-{{ $i }}" aria-expanded="true">
+                <span>{{ $sub.Title }}</span><span class="chapter-count">{{ len $sub.RegularPages }}</span>
+              </button>
+              <ol id="chapters-{{ $i }}">
+                <li class="chapter-overview"><a href="{{ $sub.RelPermalink }}"{{ if eq $active $sub.RelPermalink }} aria-current="page"{{ end }}>{{ $sub.Title }}概览</a></li>
+                {{- range $sub.RegularPages.ByWeight -}}
+                  <li data-chapter-item><a href="{{ .RelPermalink }}"{{ if eq $active .RelPermalink }} aria-current="page"{{ end }}><span class="chapter-number">{{ printf "%02d" .Weight }}</span><span>{{ .Title }}</span></a></li>
+                {{- end -}}
+              </ol>
+            {{- else -}}
+              <a class="chapter-group-title" href="{{ $sub.RelPermalink }}"{{ if eq $active $sub.RelPermalink }} aria-current="page"{{ end }}><span>{{ $sub.Title }}</span><span class="chapter-count">{{ len $sub.RegularPagesRecursive }}</span></a>
+            {{- end -}}
+          </li>
+        {{- end -}}
         {{- range $book.RegularPages.ByWeight -}}
-          <li data-chapter-item><a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}><span class="chapter-number">{{ .Weight }}.</span><span>{{ .Params.chapter_title | default .Title }}</span></a></li>
+          <li data-chapter-item><a href="{{ .RelPermalink }}"{{ if eq $active .RelPermalink }} aria-current="page"{{ end }}><span class="chapter-number">{{ printf "%02d" .Weight }}</span><span>{{ .Title }}</span></a></li>
         {{- end -}}
       </ol>
-      <p class="chapter-empty" data-chapter-empty hidden role="status">没有匹配的章节</p>
+      <p class="chapter-empty" data-chapter-empty hidden role="status">没有匹配的文章</p>
     </nav>
-    <a class="notebook-back" href="{{ "notes/" | relLangURL }}">← 全部笔记</a>
+    <a class="notebook-back" href="{{ "" | relLangURL }}#notebooks">← 返回笔记库</a>
   </div>
 </aside>

@@ -1,3 +1,2 @@
-{{- $theme := resources.Get "css/main.scss" | resources.ExecuteAsTemplate "css/theme.scss" . -}}
-{{- $theme = $theme | css.Sass (dict "targetPath" "css/theme.css") -}}
-{{- return (slice $theme (resources.Get "css/stellar.css") | resources.Concat "css/site.css" | minify | fingerprint) -}}
+{{- $base := slice (resources.Get "css/base.css") (resources.Get "css/stellar.css") (resources.Get "css/orbit.css") (resources.Get "css/pages.css") (resources.Get "css/system.css") (resources.Get "css/motion.css") -}}
+{{- return ($base | resources.Concat "css/site.css" | minify | fingerprint) -}}

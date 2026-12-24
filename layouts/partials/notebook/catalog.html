@@ -1,0 +1,8 @@
+{{- $books := (.Site.GetPage "/notes").Sections.ByWeight -}}
+{{- $courses := slice -}}
+{{- with .Site.GetPage "/courses" -}}
+  {{- $courses = .Sections.ByWeight -}}
+  {{- $books = $books | append $courses -}}
+{{- end -}}
+{{- $pages := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+{{- return dict "books" $books "courses" $courses "pages" $pages -}}

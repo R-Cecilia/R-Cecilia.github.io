@@ -1,6 +1,6 @@
 <!doctype html>
 {{- $mode := partial "helpers/darkMode.html" . -}}
-<html lang="{{ .Site.Language.Locale }}" data-theme-mode="{{ $mode.mode }}">
+<html lang="{{ .Site.Language.Locale }}" data-theme-mode="{{ $mode.mode }}"{{ if .IsHome }} class="landing"{{ end }} data-theme="dark">
   <head>
     {{- partial "head.html" . -}}
   </head>
@@ -8,18 +8,15 @@
     <div id="container">
       <div id="wrap">
         {{- partial "header.html" . -}}
-        <div id="content" class="sidebar-left" aria-label="Page content">
-          {{- partial "sidebar.html" . -}}
-          <section id="main" aria-label="Main content">{{ block "main" . }}{{ end }}</section>
+        {{ if .IsHome }}{{ partial "intro.html" . }}{{ end }}
+        <div id="content"{{ if and (in .Site.Params.mainSections .Section) (not .Parent.IsHome) }} data-tone="{{ partial "notebook/tone.html" (partial "notebook/book.html" .) }}"{{ end }} class="sidebar-left" aria-label="Page content">
+          {{- if and (in .Site.Params.mainSections .Section) (not .Parent.IsHome) }}{{ partial "sidebar.html" . }}{{ end -}}
+          <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
         </div>
-        {{- partialCached "footer.html" . -}}
-        {{- if .Site.Params.top.enable -}}
-          <div class="sidebar-top">
-            <div class="sidebar-top-taichi {{ if .Site.Params.top.icon.rotate }}rotate{{ end }}"></div>
-            <div class="arrow-up"></div>
-          </div>
+        {{- partialCached "footer.html" . .IsHome -}}
+        {{- if and .Site.Params.top.enable (not .IsHome) -}}
+          <button type="button" class="orbit-top" aria-label="返回顶部" hidden>{{ partial "ui-icon.html" "up" }}</button>
         {{- end -}}
-        <div id="mask" class="hide"></div>
       </div>
       {{- partial "mobilebar.html" . -}}
     </div>

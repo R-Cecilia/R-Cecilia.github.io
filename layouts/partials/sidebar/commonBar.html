@@ -1,7 +1,7 @@
 <div class="mobile-site-name">{{ .Site.Title }}</div>
-<div class="sidebar-menu">
-  <div class="sidebar-menu-link-wrap"><a class="sidebar-menu-link-dummy" href="{{ "" | relLangURL }}" aria-label="首页"></a><span class="sidebar-menu-link">首页</span></div>
-  {{- range .Site.Params.menu -}}
-    <div class="sidebar-menu-link-wrap"><a class="sidebar-menu-link-dummy" href="{{ .url | relLangURL }}" aria-label="{{ i18n .name }}"></a><span class="sidebar-menu-link">{{ i18n .name }}</span></div>
-  {{- end -}}
-</div>
+<nav class="sidebar-menu" aria-label="主导航">
+  {{ range .Site.Params.menu }}
+    <a href="{{ if eq .name "home" }}{{ if not $.IsHome }}{{ .url | relLangURL }}{{ end }}#notebooks{{ else }}{{ .url | relLangURL }}{{ end }}">{{ if eq .name "home" }}笔记库{{ else }}{{ i18n .name }}{{ end }}</a>
+  {{ end }}
+  <a href="{{ "archives/" | relLangURL }}">归档</a>
+</nav>

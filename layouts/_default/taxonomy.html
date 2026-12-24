@@ -1,9 +1,0 @@
-{{- define "main" -}}
-  <div class="site-page">
-    <section class="content-panel glass-panel">
-      <a class="back-link" href="{{ "notes/" | relLangURL }}">← 全部笔记</a>
-      <header class="section-heading"><h1>{{ .Title }}</h1></header>
-      {{- partial "content-list.html" (dict "pages" .Pages.ByDate.Reverse "showTopic" true) -}}
-    </section>
-  </div>
-{{- end -}}

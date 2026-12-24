@@ -1,1 +1,12 @@
-<footer id="footer"><span>© {{ now.Year }} {{ .Site.Params.author }}</span><a href="{{ "index.xml" | relLangURL }}">RSS</a></footer>
+<footer id="footer">
+  {{- if .IsHome -}}
+    {{ partial "home/closing.html" . }}
+    <div class="footer-credits">
+  {{- end -}}
+  <span>© {{ now.Year }} {{ .Site.Params.author }}</span>
+  <a href="{{ "index.xml" | relLangURL }}">RSS</a>
+  {{- if .IsHome -}}
+      <button type="button" id="intro-replay" hidden>重播开场</button>
+    </div>
+  {{- end -}}
+</footer>

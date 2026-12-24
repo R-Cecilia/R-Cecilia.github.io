@@ -1,0 +1,40 @@
+{{- $library := partialCached "notebook/catalog.html" . -}}
+{{- $nodes := slice -}}
+{{- $links := slice -}}
+{{- range $index, $book := $library.books -}}
+  {{- $color := partial "notebook/tone.html" $book -}}
+  {{- $all := $book.RegularPagesRecursive -}}
+  {{- $visible := where $all "Params.status" "in" (slice "learned" "planned") -}}
+  {{- if eq $book.Section "courses" }}{{ $visible = $all }}{{ end -}}
+  {{- $planned := where $all "Params.status" "planned" -}}
+  {{- $nodes = $nodes | append (dict "id" $book.RelPermalink "title" $book.Title "url" $book.RelPermalink "section" $book.Section "level" 0 "parent" "" "color" $color "count" (len $visible) "pulse" (gt (len $planned) 0)) -}}
+  {{- range $sub := $book.Sections.ByWeight -}}
+    {{- $subVisible := where $sub.RegularPages "Params.status" "in" (slice "learned" "planned") -}}
+    {{- if eq $book.Section "courses" }}{{ $subVisible = $sub.RegularPages }}{{ end -}}
+    {{- $subPlanned := where $sub.RegularPages "Params.status" "planned" -}}
+    {{- $nodes = $nodes | append (dict "id" $sub.RelPermalink "title" $sub.Title "url" $sub.RelPermalink "level" 1 "parent" $book.RelPermalink "color" $color "count" (len $subVisible) "pulse" (gt (len $subPlanned) 0)) -}}
+    {{- $links = $links | append (dict "source" $book.RelPermalink "target" $sub.RelPermalink "kind" "tree") -}}
+    {{- range $source := $subVisible -}}
+      {{- range $source.Params.relations -}}
+        {{- with $.Site.GetPage . -}}
+          {{- $links = $links | append (dict "source" $source.RelPermalink "target" .RelPermalink "kind" "relation") -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $nodes = $nodes | append (dict "summary" (partial "notebook/description.html" . | default (.Plain | truncate 115)) "minutes" .ReadingTime "status" (.Params.status | default "unknown") "id" .RelPermalink "title" .Title "url" .RelPermalink "level" 2 "parent" $sub.RelPermalink "color" $color "count" 0 "pulse" false) -}}
+      {{- $links = $links | append (dict "source" $sub.RelPermalink "target" .RelPermalink "kind" "tree") -}}
+    {{- end -}}
+    {{- range $sub.Params.relations -}}
+      {{- $links = $links | append (dict "source" $sub.RelPermalink "target" . "kind" "relation") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $book.RegularPages -}}
+    {{- if or (eq $book.Section "courses") (in (slice "learned" "planned") .Params.status) -}}
+      {{- $nodes = $nodes | append (dict "summary" (partial "notebook/description.html" . | default (.Plain | truncate 115)) "minutes" .ReadingTime "status" (.Params.status | default "unknown") "id" .RelPermalink "title" .Title "url" .RelPermalink "level" 1 "parent" $book.RelPermalink "color" $color "count" 0 "pulse" false) -}}
+      {{- $links = $links | append (dict "source" $book.RelPermalink "target" .RelPermalink "kind" "tree") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range $book.Params.relations -}}
+    {{- $links = $links | append (dict "source" $book.RelPermalink "target" . "kind" "relation") -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "nodes" $nodes "links" $links | jsonify -}}

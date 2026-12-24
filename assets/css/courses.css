@@ -1,0 +1,66 @@
+/* The standalone library shares the home cards, without the landing backdrop. */
+.library-page {
+  --home-width:100%; --glass-edge:var(--stellar-border); --glass-glint:var(--stellar-border);
+  --panel:var(--surface); --gold:#ffe2a1; --air:var(--stellar-primary-strong);
+}
+[data-theme=light] .library-page {--gold:#905e12}
+#notes-title a {color:inherit}
+.library-types {display:flex; gap:6px; margin:0 0 18px; flex-wrap:wrap}
+.library-types button {
+  font:500 14px/1.5 var(--sans); color:var(--stellar-muted); padding:8px 15px;
+  border:1px solid transparent; border-radius:6px; background:none; cursor:pointer
+}
+.library-types button:is(:hover,[aria-pressed=true]) {
+  color:var(--stellar-primary-strong); background:var(--selected); border-color:var(--stellar-border)
+}
+.home-page .notebook-card[data-kind=courses] .notebook-count {
+  justify-content:space-between; gap:8px; flex-wrap:wrap
+}
+.home-page .notebook-card[data-kind=courses] .notebook-count::after {display:none}
+.home-page .is-list .notebook-card[data-kind=courses] .notebook-count {gap:22px}
+.cover-copy .course-status {margin-block:6px}
+html[data-theme=light] .course-status[data-s=completed] {color:#905e12}
+.course-status{min-width:109px;display:inline-flex;align-items:center;gap:7px;font:600 13px/1.4 var(--mono);letter-spacing:.025em;color:var(--air,#83f6e8);padding:0;background:none;white-space:nowrap}
+.course-status svg{width:24px;height:24px;overflow:visible;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round}
+.course-status[data-s=paused]{color:var(--stellar-muted)}
+.course-status[data-s=completed]{color:var(--gold,#ffe2a1)}
+html[data-theme=light] .course-status[data-s=learning]{color:#006b78}
+.course-status .ring{stroke:currentColor;opacity:.38;fill:none;stroke-width:1.35}
+.course-status .comet{transform-origin:14px 14px;animation:course-travel 4.8s linear infinite}
+.course-status .spark{transform-origin:14px 14px;animation:course-shine 4.8s ease-in-out infinite}
+.course-status .park{transform-origin:14px 14px;animation:course-park .55s cubic-bezier(.2,.8,.3,1) both}
+.course-status .check{stroke-dasharray:19;animation:course-sign .56s ease-out both}
+.course-status .glint{transform-origin:22px 6px;animation:course-glint .72s .3s ease-out both}
+.course-status .bars{animation:course-appear .3s ease-out both}
+@keyframes course-travel{from{transform:rotate(-40deg)}to{transform:rotate(320deg)}}
+@keyframes course-shine{0%,100%{transform:scale(1.09)}40%,70%{transform:scale(.81)}}
+@keyframes course-park{from{transform:rotate(-78deg)}to{transform:rotate(0)}}
+@keyframes course-sign{from{stroke-dashoffset:19}to{stroke-dashoffset:0}}
+@keyframes course-glint{0%{transform:scale(0)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+@keyframes course-appear{from{opacity:.15}to{opacity:1}}
+.motion-off .course-status *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.course-status *{animation:none!important}}
+
+@media(max-width:1120px) {
+  [data-kind=courses] .book-groups {display:none}
+}
+@media(max-width:960px) {
+  .home-page .is-list [data-kind=courses] .notebook-copy p {display:none}
+  .home-page .is-list [data-kind=courses] .book-amount {display:none}
+}
+@media(max-width:767px) {
+  .library-types button {padding:8px 11px}
+  .home-page .notebook-directory:not(.is-list) [data-kind=courses] .notebook-link {
+    grid-template-columns:minmax(0,1fr) 25%; padding:16px; gap:8px
+  }
+  .home-page [data-kind=courses] .course-status {min-width:0;font-size:12px;gap:4px}
+  .course-status svg {width:21px;height:21px}
+  .home-page .notebook-card[data-kind=courses] .notebook-count {justify-content:start;font-size:12px}
+  .home-page .is-list [data-kind=courses] .notebook-link {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name stats"}
+  .home-page .is-list [data-kind=courses] .book-art {display:none}
+}
+
+.related-notes {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0;font:14px/1.6 var(--sans)}
+.related-notes strong {color:var(--stellar-muted);margin-right:6px}
+.related-notes a {border:1px solid var(--stellar-border);border-radius:6px;padding:5px 11px;color:var(--stellar-primary-strong);overflow-wrap:anywhere}
+.related-notes a:is(:hover,:focus-visible) {background:var(--selected);border-color:currentColor}

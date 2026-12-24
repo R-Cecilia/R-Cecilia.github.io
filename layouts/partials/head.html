@@ -1,4 +1,6 @@
 <meta charset="utf-8">
+{{- /* Opt in before the external stylesheet arrives, including on cold navigations. */ -}}
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $init := resources.Get "js/theme-init.js" | minify -}}
 <script>{{ $init.Content | safeJS }}</script>
@@ -6,7 +8,8 @@
 {{- if not .IsHome -}}{{- $title = printf "%s | %s" .Title .Site.Params.author -}}{{- end -}}
 {{- if eq .Type "archives" -}}{{- $title = printf "%s | %s" (i18n "archive_a") .Site.Params.author -}}{{- end -}}
 {{- if and (eq .Kind "taxonomy") (in (slice "Tags" "Categories") .Title) -}}{{- $title = printf "%s | %s" (i18n (cond (eq .Title "Tags") "tag" "category")) .Site.Params.author -}}{{- end -}}
-{{- $description := .Description | default .Site.Params.description -}}
+{{- if eq .Kind "404" -}}{{- $title = printf "页面不存在 | %s" .Site.Params.author -}}{{- end -}}
+{{- $description := partial "notebook/description.html" . | default .Site.Params.description -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
@@ -28,8 +31,27 @@
 <meta name="twitter:image" content="{{ $socialURL }}">
 {{- with .OutputFormats.Get "rss" -}}<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">{{- end -}}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}">
+{{- if strings.Contains .Content "class=\"highlight" -}}
+  {{- $syntax := resources.Get "css/syntax.scss" | css.Sass | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $syntax.RelPermalink }}" integrity="{{ $syntax.Data.Integrity }}">
+{{- end -}}
 {{- $style := partialCached "assets/styles.html" . -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{- if or .IsHome (in .Site.Params.mainSections .Section) -}}
+  {{- $reading := slice (resources.Get "css/reading.css") (resources.Get "css/notebooks.css") (resources.Get "css/courses.css") | resources.Concat "css/reader.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $reading.RelPermalink }}" integrity="{{ $reading.Data.Integrity }}">
+{{- end -}}
+{{- if eq .Layout "network" -}}
+  {{- $network := resources.Get "css/network.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $network.RelPermalink }}" integrity="{{ $network.Data.Integrity }}">
+{{- end -}}
 {{- $features := partial "assets/page-features.html" . -}}
 {{- if $features.images -}}{{- partial "helpers/cdnCss.html" (dict "name" "photoswipe" "ctx" . "async" true) -}}{{- end -}}
-{{- if and $features.math .Site.Params.math.katex.enable -}}{{- partial "helpers/cdnCss.html" (dict "name" "katex" "ctx" .) -}}{{- end -}}
+{{ if or .IsHome (and (in .Site.Params.mainSections .Section) .Parent.IsHome) }}
+  {{ $home := resources.Match "css/home/*.css" | resources.Concat "css/landing.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $home.RelPermalink }}" integrity="{{ $home.Data.Integrity }}">
+{{ end }}
+{{ if .IsHome }}
+  {{ $intro := resources.Get "css/intro.css" | minify }}
+  <style>{{ $intro.Content | safeCSS }}</style>
+{{ end }}

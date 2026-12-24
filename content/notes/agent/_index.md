@@ -1,25 +1,11 @@
 ---
-title: "AI 与 Agent"
-description: "记录 LLM、Agent 开发与上下文工程的学习内容。"
-notebook_title: "AI & Agent Notebook"
-notebook_icon: "/images/notebooks/agent.svg"
-lastmod: 2026-10-20
+title: Agent
+weight: 1
+summary_short: 智能体与大语言模型
+notebook_icon: /images/notebooks/firefly-agent.svg
+description: 从语言模型到工具调用、记忆检索与任务控制，理解 Agent 如何完成多步任务。
 ---
 
-Agent自从LLM兴起以来取得了长足的发展，从最初的Chatbot到后来的 codex / claude code 。Agent帮助个人用户极大地提升了生产力。无论是从使用Agent的角度还是个人自行设计并开发Agent的角度，学习当前Agent的知识都是有必要的。
+Agent（智能体）能围绕一个目标，调用工具、观察结果，再决定下一步做什么。例如，修复程序错误时，它需要读懂报错、找到相关代码、修改文件，再运行测试来验证结果。任务一长，如何保留关键信息、识别错误并及时停止，就成了影响任务成败的关键。
 
-本笔记是2026年8月以来对于Agent基础的学习，包含语言模型到ReAct架构，再到context/memory/RAG/harness等前沿内容，整体帮助我自己建立Agent有关的直觉，未来还需要更多的实践开发来进一步加深理解。
-
-这本笔记整理 LLM 与 AI Agent 的基础概念和工程方法，关注模型如何结合推理、工具、上下文与记忆完成任务。内容会随着学习与实践持续修订。
-
-1. [Agent 入门：发展历程与技术栈]({{< relref "01-foundations.md" >}})
-2. [语言模型：从 N-gram 到 Transformer]({{< relref "02-language-models.md" >}})
-3. [提示工程：采样参数与提示方法]({{< relref "03-prompt-engineering.md" >}})
-4. [语言模型：缩放法则与模型幻觉]({{< relref "04-scaling-and-hallucinations.md" >}})
-5. [Agent 经典范式：ReAct、规划与反思]({{< relref "02-patterns.md" >}})
-6. [上下文工程：组织模型所需的信息]({{< relref "03-context-engineering.md" >}})
-7. [记忆与 RAG：让 Agent 获取知识]({{< relref "04-memory-and-rag.md" >}})
-8. [Harness 工程：构建 Agent 控制系统]({{< relref "05-harness-engineering.md" >}})
-
-   2026.10.21
-   上海
+我从 2026 年 8 月开始整理这组笔记，记录了从 N-gram 到 Transformer 的语言模型发展、缩放法则与模型幻觉，以及提示工程和上下文工程。关于智能体的实现，重点整理了 ReAct、规划与反思、记忆与检索增强生成（RAG），以及如何用 Harness 管理任务执行。

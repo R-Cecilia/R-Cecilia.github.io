@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+  <linearGradient id="sea" x2=".45" y2="1"><stop stop-color="#53f1dc"/><stop offset=".5" stop-color="#139cb3"/><stop offset="1" stop-color="#234589"/></linearGradient>
+  <linearGradient id="ice" x2=".25" y2="1"><stop stop-color="#fffbed"/><stop offset=".5" stop-color="#adfff4"/><stop offset="1" stop-color="#44c5ce"/></linearGradient>
+  <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9" fill="#edb75c"/>
+</defs>
+<circle cx="60" cy="60" r="48" fill="#52d8cc" fill-opacity=".1" stroke="#4ebdcc" stroke-opacity=".5"/>
+<circle cx="60" cy="60" r="43" fill="none" stroke="#55c9cc" stroke-dasharray="1 5"/>
+<ellipse cx="60" cy="60" rx="62" ry="26" transform="rotate(-32 60 60)" fill="none" stroke="#dfb36a" stroke-width="1.2"/>
+<g transform="rotate(45 60 60)"><rect x="29" y="29" width="62" height="62" rx="8" fill="url(#sea)" stroke="#45bccc"/><path d="M32 54V38Q32 32 38 32H82L32 76Z" fill="white" opacity=".18"/><path d="M29 47H73M47 47L73 73" fill="none" stroke="#fff" stroke-width="5"/><g stroke="white" stroke-width="3" fill="#ffda87"><circle cx="47" cy="47" r="6"/><circle cx="73" cy="47" r="6"/><circle cx="73" cy="73" r="6"/></g></g>
+<use href="#star" x="22" y="29"/><use href="#star" x="97" y="89"/>
+<circle cx="104" cy="22" r="3" fill="#40cbc6"/><circle cx="16" cy="98" r="2.5" fill="#40cbc6"/>
+</svg>

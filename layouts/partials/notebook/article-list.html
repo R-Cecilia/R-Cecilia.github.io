@@ -1,0 +1,5 @@
+{{- $section := . -}}
+<section class="book-index">
+  {{ partial "notebook/index-header.html" . }}
+  {{- partial "notebook/articles.html" (dict "pages" $section.RegularPages.ByWeight) -}}
+</section>

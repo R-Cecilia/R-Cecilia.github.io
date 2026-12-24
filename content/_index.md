@@ -1,4 +1,4 @@
 ---
-title: "Cecilia · 技术手记"
+title: "Cecilia · Notes"
 description: "记录编程、算法与人工智能学习路径"
 ---

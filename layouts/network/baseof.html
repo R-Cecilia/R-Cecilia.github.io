@@ -1,0 +1,18 @@
+<!doctype html>
+{{- $mode := partial "helpers/darkMode.html" . -}}
+<html lang="{{ .Site.Language.Locale }}" data-theme="dark" data-theme-mode="{{ $mode.mode }}">
+  <head>
+    {{- partial "head.html" . -}}
+  </head>
+  <body class="kn-body">
+    {{ partial "header.html" . }}
+    {{ partial "mobilebar.html" . }}
+    {{- block "main" . }}{{ end -}}
+    {{- $payload := partial "network/data.html" . -}}
+    {{- $data := resources.FromString "js/knowledge-data.js" (printf "window.__KNOWLEDGE__=%s;" $payload) | fingerprint -}}
+    <script src="{{ $data.RelPermalink }}" integrity="{{ $data.Data.Integrity }}"></script>
+    {{- $script := resources.Get "js/network.js" | minify | fingerprint -}}
+    <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+    {{- partial "afterFooter.html" . -}}
+  </body>
+</html>

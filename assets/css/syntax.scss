@@ -1,0 +1,7 @@
+// Reuse the bundled Chroma rules without loading unused Reimu layouts.
+$article-padding: 16px;
+$post-radius: 6px;
+$font-size: 15px;
+$line-height: 1.7;
+$font-code: var(--mono);
+@import "partials/highlight";

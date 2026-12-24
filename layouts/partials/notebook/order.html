@@ -1,0 +1,4 @@
+{{- /* Match the sidebar: subcategories first, then ungrouped notes. */ -}}
+{{- $pages := slice -}}
+{{- range .Sections.ByWeight }}{{ $pages = $pages | append .RegularPages.ByWeight }}{{ end -}}
+{{- return ($pages | append .RegularPages.ByWeight) -}}

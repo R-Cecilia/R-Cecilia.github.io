@@ -1,0 +1,51 @@
+.hero-lights i {animation:hero-float 7s ease-in-out infinite alternate; opacity:.15}
+.hero-lights i:nth-child(3n) {color:#6affec}
+.hero-lights i:nth-child(3n+1) {color:#bce4ff; width:2px; height:2px}
+@keyframes hero-orbit {to {transform:rotate(360deg)}}
+@keyframes hero-float {
+  0% {transform:translate(-5px,12px) scale(.6); opacity:.1}
+  45% {opacity:.9}
+  100% {transform:translate(7px,-14px); opacity:.25}
+}
+.hero-butterfly {
+  position:absolute; left:48.4%; top:26.5%; width:clamp(26px,2.9vw,39px);
+  translate:-50% -50%; pointer-events:none;
+}
+.hero-butterfly svg,.flight-guide svg {
+  display:block; width:100%; overflow:visible; filter:drop-shadow(0 0 4px #5effea);
+  animation:butterfly-hover 5.6s ease-in-out infinite;
+}
+.flight-guide {
+  position:absolute; top:0; left:0; width:clamp(25px,2.9vw,39px); translate:-50% -50%;
+  z-index:2; visibility:hidden; pointer-events:none;
+}
+.guided .flight-guide {visibility:visible}
+.guided .notebook-library .chapter-star {visibility:hidden}
+.guided .hero-art .hero-butterfly {opacity:0}
+.flight-guide svg,.flight-guide .hero-wings {animation-play-state:paused}
+.guided .home-voyage:not(.motion-off) .in-view .flight-guide :is(svg,.hero-wings) {animation-play-state:running}
+html.landing:not([data-theme=dark]) .flight-guide svg {filter:drop-shadow(0 0 3px #1886a1) saturate(1.4)}
+.hero-wings {animation:butterfly-flutter 1.65s ease-in-out infinite}
+@keyframes butterfly-hover {
+  0%,100% {transform:translate(-2px,2px) rotate(-19deg)}
+  46% {transform:translate(5px,-6px) rotate(-6deg)}
+  77% {transform:translate(-4px,-3px) rotate(-24deg)}
+}
+@keyframes butterfly-flutter {
+  0%,48%,100% {transform:scaleX(1)}
+  22% {transform:scaleX(.52)}
+  65% {transform:scaleX(.56)}
+}
+.orbit-hero:not(.is-playing) :is(.hero-ring,.hero-lights i,.hero-butterfly svg,.hero-wings) {animation-play-state:paused}
+.hero-motion:not([hidden]) {
+  justify-self:end; display:grid; place-items:center; width:42px; height:42px;
+  border:1px solid #cefff755; border-radius:50%; background:#06152cb3; color:white; cursor:pointer;
+}
+.hero-motion::before {content:""; border:5px solid transparent; border-left:8px solid; margin-left:7px}
+.is-playing .hero-motion::before {height:10px; width:8px; box-sizing:border-box; margin:0; border:solid; border-width:0 2px}
+@media(max-width:767px) {
+  .hero-lights i:nth-child(n+9) {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-sky,.hero-lights,.hero-butterfly,.flight-guide,.hero-motion:not([hidden]) {display:none}
+}

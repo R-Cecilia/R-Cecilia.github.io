@@ -1,0 +1,40 @@
+{{- /* Only resolve identifiers against published top-level theme directories. */ -}}
+{{- $library := partialCached "notebook/catalog.html" . -}}
+{{- $themes := newScratch -}}
+{{- $links := newScratch -}}
+{{- range (.Site.GetPage "/notes").Sections -}}
+  {{- if and .File .RelPermalink (not .Draft) -}}
+    {{- $themes.Set (path.Base (strings.TrimRight "/" (replace .File.Dir "\\" "/"))) . -}}
+  {{- end -}}
+{{- end -}}
+{{- range $library.courses -}}
+  {{- if and (not .Draft) .RelPermalink -}}
+    {{- range (slice . | append .RegularPagesRecursive.ByWeight) -}}
+      {{- $source := . -}}
+      {{- if and (not .Draft) .RelPermalink .Params.topics -}}
+        {{- $ids := .Params.topics -}}
+        {{- if not (reflect.IsSlice $ids) }}{{ $ids = slice $ids }}{{ end -}}
+        {{- range uniq $ids -}}
+          {{- if eq (printf "%T" .) "string" -}}
+            {{- with $themes.Get . -}}
+              {{- $links.Add $source.RelPermalink (slice .) -}}
+              {{- $links.Add .RelPermalink (slice $source) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* One relation in front matter creates links in both directions. */ -}}
+{{- range $source := $library.pages -}}
+  {{- range $source.Params.relations -}}
+    {{- with $.Site.GetPage . -}}
+      {{- $links.Add $source.RelPermalink (slice .) -}}
+      {{- $links.Add .RelPermalink (slice $source) -}}
+    {{- else -}}
+      {{- errorf "Unknown related note %s in %s" . $source.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links.Values -}}

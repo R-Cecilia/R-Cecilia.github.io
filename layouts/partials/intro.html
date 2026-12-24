@@ -1,0 +1,42 @@
+<template id="intro-template">
+  <dialog class="intro" aria-label="{{ .Site.Params.author }} 开场动画">
+    <div class="intro-scene" aria-hidden="true">
+      <svg class="intro-stream" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="dawn-ray">
+            <stop stop-color="#689fff" stop-opacity=".12"/>
+            <stop offset=".24" stop-color="#68f6ec"/>
+            <stop offset=".5" stop-color="#e5fcff" stop-opacity=".08"/>
+            <stop offset=".78" stop-color="#ffdfab"/>
+            <stop offset="1" stop-color="#9ccaff" stop-opacity=".12"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#dawn-ray)">
+          <path pathLength="1" d="M-60 702 C316 736 328 320 720 312 S1184 34 1500 100"/>
+          <path pathLength="1" d="M-60 736 C324 741 341 296 720 312 S1170 11 1500 68"/>
+          <path pathLength="1" d="M-60 552 Q207 700 468 439 T1044 180 T1500 252"/>
+        </g>
+      </svg>
+      <canvas></canvas>
+      <div class="intro-copy">
+        <strong>{{ .Site.Params.author }}</strong>
+        <p>{{ .Site.Params.profile.motto }}。</p>
+      </div>
+      <small>ORBIT　/　01</small>
+      <div class="intro-track">
+        <div class="intro-rail">
+          <div class="intro-trail"></div>
+          {{ range seq 0 4 }}<i style="left:{{ mul . 25 }}%"></i>{{ end }}
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C13.4 9 15 10.6 24 12C15 13.4 13.4 15 12 24C10.6 15 9 13.4 0 12C9 10.6 10.6 9 12 0Z"/>
+          </svg>
+        </div>
+        <span>000%</span>
+      </div>
+    </div>
+    {{ partial "home/butterfly.html" "splash" }}
+    <button type="button" autofocus>跳过 <span aria-hidden="true">→</span></button>
+  </dialog>
+</template>
+{{ $script := resources.Get "js/intro.js" | minify }}
+<script>{{ $script.Content | safeJS }}</script>

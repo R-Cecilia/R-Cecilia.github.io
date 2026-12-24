@@ -1,40 +1,74 @@
 {{- define "main" -}}
   {{- $profile := .Params.profile -}}
+  {{- $portrait := (resources.Get "images/firefly-portrait.png").Resize "720x webp q86" -}}
   <div class="site-page about-page">
-    <section class="content-panel glass-panel">
-      <header class="profile-heading">
-        {{- $avatar := partialCached "assets/avatar.html" 160 160 -}}
-        <img src="{{ $avatar.RelPermalink }}" alt="{{ $profile.name }}" width="72" height="72" decoding="async">
-        <div><h1>{{ $profile.name }}</h1><p>{{ $profile.school }} · {{ $profile.role }}</p></div>
-      </header>
-      <div class="about-bio">{{ .Content }}</div>
-      <nav class="contact-links" aria-label="联系我">{{ range .Params.links }}<a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }} ↗</a>{{ end }}</nav>
+    <section class="identity-sheet" aria-labelledby="profile-name">
+      <div class="dossier-art" aria-hidden="true">
+        <img src="{{ $portrait.RelPermalink }}" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" alt="">
+        <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
+          <circle cx="200" cy="200" r="173" stroke-dasharray="1 6"/>
+          <path d="M28 200a172 172 0 0 1 172-172M372 200a172 172 0 0 1-172 172"/>
+          <circle cx="28" cy="200" r="4" fill="currentColor"/>
+          <circle cx="372" cy="200" r="4" fill="currentColor"/>
+          <path d="M320 55l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="dossier-info">
+        <small class="eyebrow">PERSONAL FILE　/　{{ $profile.location }}</small>
+        <h1 id="profile-name">{{ $profile.name }}<span aria-hidden="true">✦</span></h1>
+        <p class="profile-degree">{{ $profile.role }}</p>
+        <div class="about-bio">{{ .Content }}</div>
+        <nav class="contact-links" aria-label="联系方式">{{ range .Params.links }}{{ partial "contact-link.html" . }}{{ end }}</nav>
+      </div>
     </section>
-    <section class="content-panel glass-panel" aria-labelledby="education-title">
-      <header class="section-heading"><h2 id="education-title">教育经历</h2></header>
-      {{- range .Params.education -}}
-        <div class="about-record"><time>{{ .period }}</time><div><h3>{{ .school }}</h3><p>{{ .major }}</p><p class="muted">{{ .details }}</p></div></div>
-      {{- end -}}
-      {{- with .Params.current -}}<dl class="current-list">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>{{- end -}}
-    </section>
-    {{- with .Params.projects -}}
-      <section class="content-panel glass-panel" aria-labelledby="projects-title">
-        <header class="section-heading"><h2 id="projects-title">项目</h2></header>
-        {{- range . -}}
-          <article class="about-record"><time>{{ .period }}</time><div><h3>{{ .title }}</h3><span class="muted">{{ .status }}</span><p>{{ .description }}</p><ul class="detail-list">{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul><div class="text-tags">{{ range .tech }}<span>{{ . }}</span>{{ end }}</div><div class="contact-links">{{ range .links }}<a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }} ↗</a>{{ end }}</div></div></article>
-        {{- end -}}
+    <div class="dossier-grid">
+      <section class="dossier-panel" aria-labelledby="education-title">
+        <h2 id="education-title"><small>01 / EDUCATION</small>教育背景</h2>
+        {{ range .Params.education }}
+          <h3>{{ .school }}{{ with .period }} · {{ . }}{{ end }}</h3>
+          <p>{{ .major }}</p>
+          {{ with .details }}<p>{{ . }}</p>{{ end }}
+        {{ end }}
+        {{ with .Params.current }}<dl class="current-list">{{ range . }}<div><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>{{ end }}</dl>{{ end }}
       </section>
-    {{- end -}}
+      {{ with .Params.skills }}
+        <section class="dossier-panel" aria-labelledby="focus-title">
+          <h2 id="focus-title"><small>02 / FOCUS</small>正在学习</h2>
+          <dl class="dossier-focus">{{ range . }}<div><dt>{{ .name }}</dt><dd>{{ delimit .items " · " }}</dd></div>{{ end }}</dl>
+        </section>
+      {{ end }}
+    </div>
+    {{ with .Params.projects }}
+      <section class="dossier-panel" aria-labelledby="projects-title">
+        <h2 id="projects-title"><small>03 / PROJECTS</small>项目作品</h2>
+        {{ range . }}
+          <article class="dossier-project">
+            <div>
+              <h3>{{ .title }}</h3>
+              <small>{{ .period }}　 ·　 {{ .status }}</small>
+              <p>{{ .description }}</p>
+              <ul class="detail-list">{{ range .highlights }}<li>{{ . }}</li>{{ end }}</ul>
+              <div class="text-tags">{{ range .tech }}<span>{{ . }}</span>{{ end }}</div>
+              <div class="contact-links">{{ range .links }}{{ partial "contact-link.html" . }}{{ end }}</div>
+            </div>
+            {{ if .notebook_stats }}
+              {{ with $.Site.GetPage "/notes" }}
+                <aside class="dossier-library" aria-label="笔记概览">
+                  <a href="{{ "knowledge/" | relLangURL }}">知识星图 ↗ <strong>{{ len .RegularPagesRecursive }} 篇</strong></a>
+                  {{ range .Sections.ByWeight }}
+                    <a href="{{ .RelPermalink }}" data-tone="{{ partial "notebook/tone.html" . }}">{{ .Title }}<span>{{ len .RegularPagesRecursive }} 篇</span></a>
+                  {{ end }}
+                </aside>
+              {{ end }}
+            {{ end }}
+          </article>
+        {{ end }}
+      </section>
+    {{ end }}
     {{- with .Params.competitions -}}
       <section class="content-panel glass-panel" aria-labelledby="competitions-title">
         <header class="section-heading"><h2 id="competitions-title">竞赛</h2></header>
         {{ range . }}<article class="about-record"><time>{{ .period }}</time><div><h3>{{ .name }} · {{ .award }}</h3><p class="muted">{{ .organizer }}{{ with .role }} · {{ . }}{{ end }}</p><p>{{ .description }}</p><div class="text-tags">{{ range .tags }}<span>{{ . }}</span>{{ end }}</div></div></article>{{ end }}
-      </section>
-    {{- end -}}
-    {{- with .Params.skills -}}
-      <section class="content-panel glass-panel" aria-labelledby="skills-title">
-        <header class="section-heading"><h2 id="skills-title">学习方向</h2></header>
-        <dl class="skill-list">{{ range . }}<div><dt>{{ .name }}</dt><dd>{{ delimit .items " / " }}</dd></div>{{ end }}</dl>
       </section>
     {{- end -}}
   </div>

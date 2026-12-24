@@ -1,0 +1,27 @@
+{{- $book := . -}}
+{{- $subs := $book.Sections.ByWeight -}}
+{{- $direct := $book.RegularPages.ByWeight -}}
+<section class="book-index">
+  {{ partial "notebook/index-header.html" . }}
+  {{- if $subs -}}
+    <ul class="content-list notebook-subtopics">
+      {{- range $subs -}}
+        {{- $count := len .RegularPagesRecursive -}}
+        <li><a class="book-row subtopic" href="{{ .RelPermalink }}">
+          <div class="content-row-copy">
+            <span class="content-title">{{ .Title }}</span>
+            {{- with .Description }}<span class="content-topic">{{ . }}</span>{{ end -}}
+          </div>
+          <span class="muted">{{ if $count }}{{ $count }} 篇{{ else }}待补充{{ end }}</span>
+        {{ partial "ui-icon.html" "right" }}</a></li>
+      {{- end -}}
+    </ul>
+  {{- end -}}
+  {{- if $direct -}}
+    <header class="section-heading"><h2>未分小类</h2></header>
+    {{- partial "notebook/articles.html" (dict "pages" $direct) -}}
+  {{- end -}}
+  {{- if not (or $subs $direct) -}}
+    <p class="empty-state">暂无小类与文章</p>
+  {{- end -}}
+</section>

@@ -1,0 +1,9 @@
+  <div class="site-page{{ if .Parent.IsHome }} home-page library-page{{ end }}">
+    {{- if .Parent.IsHome -}}
+      {{- partial "notebook/library.html" . -}}
+    {{- else if .Sections -}}
+      {{- partial "notebook/subtopic-list.html" . -}}
+    {{- else -}}
+      {{- partial "notebook/article-list.html" . -}}
+    {{- end -}}
+  </div>

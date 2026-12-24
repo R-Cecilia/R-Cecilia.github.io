@@ -1,0 +1,13 @@
+{{- $paths := dict
+ "sun" "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"
+ "moon" "M20.8 14a9 9 0 0 1-11-11 9.2 9.2 0 1 0 11 11Z"
+ "auto" "M3 4h18v13H3zM12 17v3m-4 0h8"
+ "menu" "M3 5h18M3 12h18M3 19h18"
+ "close" "M5 5l14 14M19 5 5 19"
+ "up" "M12 21V3m-8 8 8-8 8 8"
+ "right" "M3 12h18m-7-7 7 7-7 7"
+ "book" "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"
+ "clock" "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l4 2"
+ "map" "M7 7l10 4M7 17l10-4M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"
+-}}
+<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ index $paths . }}"/></svg>

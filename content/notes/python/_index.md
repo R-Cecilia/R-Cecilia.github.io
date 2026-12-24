@@ -1,28 +1,13 @@
 ---
-title: "Python"
-description: "记录 Python 学习的内容，包括语言基础、异步编程与数据处理。"
-notebook_title: "Python Notebook"
-notebook_icon: "/images/notebooks/python.svg"
-lastmod: 2026-10-20
+title: Python
+description: 记录 Python 语言基础、容器、函数、异常与异步编程的学习内容。
+weight: 3
+summary_short: Python 编程基础
+notebook_icon: /images/notebooks/firefly-python.svg
+relations:
+  - /notes/agent/
 ---
 
-Python是当今前沿数据处理、机器学习、深度学习和Agent的基础编程语言。
+Python 是一种通用编程语言，常用于编写自动化脚本、处理数据和开发应用。以批量处理文件为例，数据怎样存放、重复操作怎样复用、某个文件出错后程序能否继续运行，都取决于对容器、函数和异常处理的掌握。
 
-本笔记包含Python从零到一的学习过程。
-
-其中，Python在函数、容器等内容上里的装饰器、字典，以及JSON的序列化，这些在后续Agent开发里都具有重要作用。
-
-1. [Python 基础：类型与流程控制]({{< relref "01-basics.md" >}})
-2. [Python 容器：列表、元组、字典与集合]({{< relref "02-containers.md" >}})
-3. [Python 函数：参数、作用域与装饰器]({{< relref "03-functions.md" >}})
-4. [Python 字符串：拆分、拼接与查找]({{< relref "04-strings.md" >}})
-5. [Python 文件读写：open、with 与读写操作]({{< relref "02-files-and-exceptions.md" >}})
-6. [JSON：序列化与反序列化]({{< relref "06-json.md" >}})
-7. [Python 异常处理：捕获与抛出]({{< relref "07-exceptions.md" >}})
-8. [面向对象：类、对象与方法]({{< relref "03-object-oriented.md" >}})
-9. [NumPy 数组：类型、创建与组合]({{< relref "04-numpy.md" >}})
-10. [NumPy 数组：索引、形状与运算]({{< relref "10-numpy-operations.md" >}})
-11. [异步编程：async 与 await]({{< relref "05-async.md" >}})
-
-    2026.10.21
-    上海
+这组笔记记录了基本数据类型与流程控制，字符串操作，列表、元组、字典和集合的用法，以及函数参数、作用域和装饰器。还整理了文件读写、JSON 序列化与反序列化、异常处理、类与对象，以及用 async 和 await 编写异步程序的方法。

@@ -1,13 +1,10 @@
 # Site overrides only. Unchanged defaults live in themes/reimu/config/_default/params.yml.
 menu:
-- name: documents
-  url: docs/
+- name: home
+  url: /
   icon: false
-- name: notes
-  url: notes/
-  icon: false
-- name: archives
-  url: archives/
+- name: network
+  url: knowledge/
   icon: false
 - name: about
   url: about/
@@ -16,12 +13,12 @@ menu:
   url: friend/
   icon: false
 mainSections:
-- docs
 - notes
+- courses
 author: Cecilia
 profile:
   motto: 循此苦旅，终抵群星
-  intro: Welcome to my blog. Here, I document my studies in computer science.
+  intro: 欢迎来到我的博客，本网站主要做一些我学习计算机科学知识的笔记。
 email: 2554181@tongji.edu.cn
 description: 记录编程、算法与人工智能学习路径
 banner: /images/background.svg

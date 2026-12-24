@@ -1,8 +1,12 @@
-<nav id="mobile-nav" aria-label="Mobile navigation">
+<dialog id="mobile-nav" aria-label="站点导航">
   <div class="sidebar-wrap">
-    {{- partial "sidebar/commonBar.html" . -}}
-    {{- if and .IsPage (in .Site.Params.mainSections .Type) (ne .Params.toc false) .Site.Params.toc -}}
-      <div class="mobile-toc sidebar-toc-sidebar">{{- partial "sidebar/tocBar.html" . -}}</div>
-    {{- end -}}
+    <button type="button" aria-label="关闭导航" autofocus>{{ partial "ui-icon.html" "close" }}</button>
+    {{ partial "sidebar/commonBar.html" . }}
+    {{ if and .IsPage (in .Site.Params.mainSections .Section) (ne .Params.toc false) .Site.Params.toc .Fragments.Headings }}
+      <div class="mobile-toc sidebar-toc-wrapper">
+        <strong>本页目录</strong>
+        {{ replace .TableOfContents "TableOfContents" "MobileContents" | safeHTML }}
+      </div>
+    {{ end }}
   </div>
-</nav>
+</dialog>

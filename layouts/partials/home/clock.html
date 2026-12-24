@@ -1,0 +1,72 @@
+{{/* A decorative astronomical dial. Its hands are fixed, only the star rings revolve. */}}
+<svg class="sky-clock" viewBox="-236 -170 472 340" aria-hidden="true" fill="none">
+  <defs>
+    <radialGradient id="clock-face">
+      <stop stop-color="var(--air)" stop-opacity=".18"/>
+      <stop offset=".64" stop-color="var(--sky)" stop-opacity=".12"/>
+      <stop offset=".99" stop-color="var(--ice)" stop-opacity=".13"/>
+    </radialGradient>
+    <linearGradient id="clock-band" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="var(--ice)" stop-opacity=".42"/>
+      <stop offset=".46" stop-color="var(--air)"/><stop offset="1" stop-color="var(--gold)"/>
+    </linearGradient>
+    <path id="dial-star" fill="currentColor" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+    <g id="dial-point" stroke="var(--air)" stroke-width=".9">
+      <path d="M0-144V-128M0 128V144"/>
+      <path d="M0-96V-92M0 92V96"/>
+    </g>
+    <path id="dial-track" d="M-213 0a213 61 0 1 0 426 0a213 61 0 1 0-426 0"/>
+  </defs>
+  <circle r="133" fill="url(#clock-face)"/>
+  <g stroke="var(--ice)" stroke-width=".75">
+    <circle r="149" opacity=".37"/>
+    <circle r="130" opacity=".58"/>
+    <circle r="99" opacity=".54"/>
+    <circle r="83" stroke-dasharray=".9 6" opacity=".9"/>
+    <path d="M0-168V168M-178 0H178" opacity=".36"/>
+    <circle r="120" pathLength="60" stroke-width="6" stroke-dasharray=".064 .936" opacity=".76"/>
+  </g>
+  <g class="dial-ring">
+    <circle r="137" stroke="var(--gold)" stroke-dasharray=".8 6.38" stroke-width="3" opacity=".58"/>
+    <use href="#dial-star" y="-137" color="var(--gold)"/>
+    <use href="#dial-star" y="137" color="var(--gold)"/>
+    <circle cx="-137" r="3" fill="var(--air)"/>
+    <circle cx="137" r="3" fill="var(--air)"/>
+  </g>
+  <g stroke="url(#clock-band)">
+    <circle class="dial-trace" pathLength="1" r="133" transform="rotate(-90)"/>
+    <circle class="dial-trace" pathLength="1" r="91" transform="rotate(90)"/>
+    <ellipse rx="38" ry="116" transform="rotate(40)" opacity=".45"/>
+    <ellipse rx="38" ry="116" transform="rotate(-40)" opacity=".45"/>
+  </g>
+  <g fill="var(--star)" text-anchor="middle" font-family="Georgia,serif" font-size="13">
+    {{- range $index,$label := slice "XII" "I" "II" "III" "IV" "V" "VI" "VII" "VIII" "IX" "X" "XI" }}
+      <text transform="rotate({{ mul $index 30 }})" y="-104">{{ $label }}</text>
+    {{- end }}
+  </g>
+  {{- range seq 0 5 }}
+    <use href="#dial-point" transform="rotate({{ mul . 30 }})"/>
+  {{- end }}
+  <g transform="rotate(-22)">
+    <use href="#dial-track" stroke="var(--air)" class="dial-glow" stroke-width="4" opacity=".48"/>
+    <use href="#dial-track" stroke="url(#clock-band)" opacity=".94"/>
+    <ellipse rx="225" ry="68" stroke="var(--ice)" stroke-dasharray=".9 5" opacity=".55"/>
+    <use href="#dial-star" x="-213" color="var(--gold)"/>
+    <use href="#dial-star" x="213" color="var(--air)"/>
+    <circle cx="-115" cy="51.4" r="3" fill="var(--gold)"/>
+    <circle cx="155" cy="-41.8" r="2.5" fill="var(--air)"/>
+  </g>
+  <g class="dial-needle">
+    <path d="M-18 21L50-50L53-48L68-73L44-55L47-53Z" fill="var(--gold)"/>
+    <path d="M19 10L-57-44L-47-31L-41-32L-40-27Z" fill="var(--air)"/>
+    <circle r="13" fill="var(--sky)" stroke="var(--gold)"/>
+    <use href="#dial-star" color="var(--gold)"/>
+  </g>
+  <g color="var(--air)">
+    <use href="#dial-star" x="-152" y="-53"/>
+    <use href="#dial-star" transform="translate(-136 -72) scale(.55)"/>
+    <use href="#dial-star" transform="translate(158 48) scale(.64)"/>
+    <circle cx="107" cy="113" r="1.5" fill="currentColor"/>
+    <circle cx="-166" cy="13" r="1.8" fill="currentColor"/>
+  </g>
+</svg>

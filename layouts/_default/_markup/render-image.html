@@ -4,4 +4,17 @@
 {{- if and (not $url.IsAbs) (fileExists $file) (in (slice ".png" ".jpg" ".jpeg" ".webp" ".gif") (path.Ext $file)) -}}
   {{- $size := images.Config $file -}}{{- $width = $size.Width -}}{{- $height = $size.Height -}}
 {{- end -}}
-<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async"{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}>
+{{- $candidates := slice -}}
+{{- if and $width (strings.HasPrefix $url.Path "/images/Image/") (in (slice ".png" ".jpg" ".jpeg" ".webp") (path.Ext $file)) -}}
+  {{- with resources.Get (printf "diagrams/%s" (path.Base $url.Path)) -}}
+    {{- $original := . -}}
+    {{- range slice 640 960 1560 -}}
+      {{- if lt . $width -}}
+        {{- $preview := $original.Resize (printf "%dx webp q90" .) -}}
+        {{- $candidates = $candidates | append (printf "%s %dw" $preview.RelPermalink $preview.Width) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $candidates = $candidates | append (printf "%s %dw" $url.Path $width) -}}
+  {{- end -}}
+{{- end -}}
+<img{{ if $candidates }} srcset="{{ delimit $candidates ", " }}" sizes="(max-width: 767px) calc(100vw - 32px), 780px"{{ end }} src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async"{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}>

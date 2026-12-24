@@ -1,17 +1,13 @@
 ---
-title: "算法"
-description: "记录排序算法、复杂度与程序性能分析的学习内容。"
-notebook_title: "Algorithms Notebook"
-notebook_icon: "/images/notebooks/algorithms.svg"
-lastmod: 2026-10-20
+title: 算法设计与分析
+weight: 5
+summary_short: 查找、排序、分治、贪心与动态规划
+description: 查找、排序、分治、贪心与动态规划
+aliases: ["/notes/数据结构与算法设计/", "/notes/数据结构与算法设计/算法思想/"]
+notebook_color: ice
+notebook_icon: /images/notebooks/steps.svg
 ---
 
-算法是计算机学习中的重要一环，程序=数据结构+算法，足以见算法的重要性。
+算法给出解决问题的具体步骤。面对同一批数据，逐个查找可能需要检查所有元素，而在有序数组中，二分查找每次都能排除约一半的候选位置。理解这些差异，才能根据数据规模和存储条件选择合适的方法。
 
-本笔记记录分析算法的基本方法和我在oj/leetcode等平台对于某些题的题解分析。
-
-1. [程序性能分析：时间与空间复杂度]({{< relref "01-complexity.md" >}})
-2. [基础排序：选择、冒泡与插入]({{< relref "02-basic-sorting.md" >}})
-
-   2026.10.21
-   上海
+这本笔记记录了二分查找、八种排序算法以及最小生成树和最短路径等图算法。算法设计部分通过大整数乘法、活动安排、矩阵连乘和全排列等问题，讨论如何拆分问题、证明局部选择、复用子问题的结果，以及搜索和撤销选择。

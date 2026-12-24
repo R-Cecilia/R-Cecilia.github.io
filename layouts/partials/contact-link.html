@@ -1,0 +1,11 @@
+{{- /* Render a contact or project link with markup that matches its target type. */ -}}
+{{- $url := .url -}}
+{{- $label := .label | default "" -}}
+{{- if hasPrefix $url "mailto:" -}}
+  {{- $address := strings.TrimPrefix "mailto:" $url -}}
+  <a href="{{ $url }}">{{ with $label }}{{ . }}：{{ end }}{{ $address }}</a>
+{{- else if or (hasPrefix $url "http://") (hasPrefix $url "https://") -}}
+  <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $label }} <span aria-hidden="true">↗</span></a>
+{{- else -}}
+  <a href="{{ $url }}">{{ $label }}</a>
+{{- end -}}

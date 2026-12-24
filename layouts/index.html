@@ -1,10 +1,12 @@
 {{- define "main" -}}
   <div class="site-page home-page">
-    <section class="content-panel glass-panel" aria-labelledby="documents-title">
-      <header class="section-heading">
-        <h1 id="documents-title">文档</h1>
-      </header>
-      {{- partial "content-list.html" (dict "pages" (where .Site.RegularPages "Section" "docs").ByDate.Reverse) -}}
-    </section>
+    {{ partial "home/hero.html" . }}
+    <div class="home-voyage">
+      {{ partial "notebook/library.html" . }}
+      {{ partial "home/recent.html" . }}
+    </div>
+    {{ partial "home/section-nav.html" . }}
   </div>
+  {{ $entry := resources.Get "js/hero.js" | js.Build (dict "target" "es2020" "minify" true) | fingerprint }}
+  <script src="{{ $entry.RelPermalink }}" integrity="{{ $entry.Data.Integrity }}" defer></script>
 {{- end -}}

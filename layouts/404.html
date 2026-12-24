@@ -1,3 +1,16 @@
-{{- define "main" -}}
-  <div class="site-page"><section class="content-panel glass-panel"><header class="section-heading"><h1>页面不存在</h1></header><a href="{{ "" | relLangURL }}">返回首页 →</a></section></div>
-{{- end -}}
+{{ define "main" }}
+  {{ $lost := (resources.Get "images/firefly-lost.png").Resize "880x webp q92" }}
+  <section class="lost-page">
+    {{ $small := $lost.Resize "440x webp q86" }}
+    <div class="lost-art"><img src="{{ $lost.RelPermalink }}" srcset="{{ $small.RelPermalink }} 440w, {{ $lost.RelPermalink }} 880w" sizes="(max-width: 640px) 260px, (max-width: 1120px) 40vw, 440px" alt="" width="{{ $lost.Width }}" height="{{ $lost.Height }}"></div>
+    <div class="lost-info"><small class="eyebrow">SIGNAL LOST</small><strong aria-hidden="true">404</strong>
+      <h1><span class="sr-only">404</span>信号中断了</h1>
+      <p>这个页面可能已移动，或地址有误。</p>
+      <div class="lost-actions">
+      <a class="primary-link" href="{{ "" | relLangURL }}#notebooks">返回笔记库 →</a>
+      <a href="{{ "archives/" | relLangURL }}#archive-search" data-lost-search>搜索笔记</a>
+      <a href="{{ "archives/" | relLangURL }}">浏览归档</a>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,5 +1,8 @@
 baseURL = 'https://r-cecilia.github.io/'
-title = 'Cecilia · 技术手记'
+title = 'Cecilia · Notes'
+
+# Notes are browsed as a three-level tree; categories and tags no longer exist.
+disableKinds = ['taxonomy', 'term']
 
 defaultContentLanguage = 'zh-CN'
 [languages]
@@ -24,9 +27,17 @@ dir = ':cacheDir/assets'
 [caches.images]
 dir = ':cacheDir/images'
 
-# Keep the vendored theme intact; publish only the image used by its CSS.
+# Reuse theme templates, translations and syntax styles without its static bundle.
 # Optional reading libraries use the theme's pinned CDN configuration.
 # https://gohugo.io/configuration/module/
+# Expose original diagrams to Hugo Pipes while preserving their public URLs.
+[[module.mounts]]
+source = "assets"
+target = "assets"
+[[module.mounts]]
+source = "static/images/Image"
+target = "assets/diagrams"
+
 [[module.imports]]
 path = "reimu"
   [[module.imports.mounts]]
@@ -44,7 +55,3 @@ path = "reimu"
   [[module.imports.mounts]]
   source = "archetypes"
   target = "archetypes"
-  [[module.imports.mounts]]
-  source = "static"
-  target = "static"
-  files = ["images/taichi.png"]

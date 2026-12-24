@@ -1,0 +1,59 @@
+{{- define "main" -}}
+{{- $library := partialCached "notebook/catalog.html" . -}}
+{{- $books := $library.books -}}
+<main class="kn" id="knowledge-network" tabindex="-1">
+  <h1 class="kn-title">知识星图 <small>GALAXY</small></h1>
+  <svg class="kn-graph" id="kn-graph" aria-label="知识网络图"></svg>
+
+  <header class="kn-bar">
+    <label class="kn-search">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+      <input type="search" placeholder="搜索文章" aria-label="搜索文章" autocomplete="off" data-kn-search>
+      <kbd class="kn-kbd" aria-hidden="true">/</kbd>
+    </label>
+    <select class="kn-status" aria-label="学习状态">
+      <option value="">全部状态</option><option value="learned">已学</option><option value="planned">计划学习</option>
+    </select>
+    <div class="kn-seg" data-kn-filters role="group" aria-label="按笔记筛选">
+      <button type="button" class="kn-seg-item is-active" data-kn-filter="" aria-pressed="true">全部</button>
+      {{- range $i, $book := $books -}}
+        <button type="button" class="kn-seg-item" data-kn-filter="{{ $book.RelPermalink }}" aria-pressed="false" data-tone="{{ partial "notebook/tone.html" $book }}">{{ if eq $book.Section "courses" }}课程 · {{ end }}{{ $book.Title }}</button>
+      {{- end -}}
+    </div>
+  </header>
+
+  <aside class="kn-preview" aria-labelledby="kn-headline" hidden>
+    <button type="button" aria-label="关闭预览" class="kn-close">×</button>
+    <small></small>
+    <h2 id="kn-headline"></h2>
+    <p></p>
+    <a class="kn-read">阅读全文 →</a>
+    <div class="kn-related"></div>
+  </aside>
+  <details class="kn-directory">
+    <summary>笔记列表 · <span data-kn-count aria-live="polite"></span></summary>
+    <div data-kn-results></div>
+  </details>
+  <div class="kn-legend">● 已学　○ 计划学习　┄ 跨类关联</div>
+  <div class="kn-zoom" role="group" aria-label="视图控制">
+    <button type="button" data-kn-zoom="in" aria-label="放大" title="放大">+</button>
+    <button type="button" data-kn-zoom="out" aria-label="缩小" title="缩小">−</button>
+    <button type="button" data-kn-zoom="reset" aria-label="重置视图" title="重置视图">⌖</button>
+  </div>
+
+  <noscript>
+    <div class="kn-fallback">
+      {{- range $book := $books -}}
+        <section>
+          <h2>{{ if eq $book.Section "courses" }}课程 · {{ end }}{{ $book.Title }}</h2>
+          <ul>
+            {{- range $book.RegularPagesRecursive }}{{ if or (eq $book.Section "courses") (in (slice "learned" "planned") .Params.status) -}}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+            {{- end -}}
+          </ul>
+        </section>
+      {{- end -}}
+    </div>
+  </noscript>
+</main>
+{{- end -}}

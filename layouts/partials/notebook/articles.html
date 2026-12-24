@@ -1,0 +1,18 @@
+{{- $pages := .pages -}}
+<ul class="content-list">
+  {{- range $index, $page := $pages -}}
+    {{- $number := $page.Weight -}}
+    {{- if not $number -}}{{- $number = add $index 1 -}}{{- end -}}
+    <li>
+      <a class="book-row" href="{{ $page.RelPermalink }}">
+        <span class="chapter-number">{{ printf "%02d" $number }}</span>
+        <span>{{ $page.Title }}</span>
+        <small>{{ $page.ReadingTime }} 分钟</small>
+        {{ if not $page.Date.IsZero }}<time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2006.01.02" }}</time>{{ end }}
+        {{ partial "ui-icon.html" "right" }}
+      </a>
+    </li>
+  {{- else -}}
+    <li class="empty-state">暂无文章</li>
+  {{- end -}}
+</ul>

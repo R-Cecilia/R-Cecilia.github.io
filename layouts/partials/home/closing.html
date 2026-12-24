@@ -1,0 +1,36 @@
+<div class="footer-horizon" aria-hidden="true">
+  <svg viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="dusk">
+        <stop stop-color="var(--ice)" stop-opacity="0"/>
+        <stop offset=".3" stop-color="var(--ice)" stop-opacity=".65"/>
+        <stop offset=".49" stop-color="var(--air)"/>
+        <stop offset=".5" stop-color="var(--gold)"/>
+        <stop offset=".51" stop-color="var(--air)"/>
+        <stop offset=".7" stop-color="var(--ice)" stop-opacity=".65"/>
+        <stop offset="1" stop-color="var(--ice)" stop-opacity="0"/>
+      </linearGradient>
+      <path id="dusk-rim" d="M-30 222Q720-42 1470 222"/>
+    </defs>
+    <g stroke="url(#dusk)">
+      <use href="#dusk-rim" class="orbit-haze" stroke-width="8" opacity=".5"/>
+      <use href="#dusk-rim"/>
+      <use href="#dusk-rim" transform="translate(0 -10)" stroke-dasharray="1 8" opacity=".68"/>
+      <path d="M-70 144Q720 36 1510 144" opacity=".44"/>
+    </g>
+  </svg>
+  <svg viewBox="-40 -40 80 80" fill="none">
+    <ellipse rx="38" ry="9" transform="rotate(-19)" stroke="var(--air)"/>
+    <path d="M0-33Q3-3 27 0Q3 3 0 33Q-3 3-27 0Q-3-3 0-33" fill="var(--air)"/>
+    <path d="M0-17L4 0L0 17L-4 0Z" fill="var(--gold)"/>
+  </svg>
+</div>
+<p class="footer-motto">{{ .Site.Params.profile.motto }}。</p>
+<nav class="home-links" aria-label="继续浏览">
+  {{ range .Site.Params.menu }}
+    {{ if ne .name "home" }}<a href="{{ .url | relLangURL }}">{{ i18n .name }} <span aria-hidden="true">↗</span></a>{{ end }}
+  {{ end }}
+</nav>
+<a class="footer-return" href="#hero" aria-label="返回顶部">
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V3m-7 7 7-7 7 7"/></svg>返回星空
+</a>

@@ -1,22 +1,28 @@
 {{- define "main" -}}
+  {{- $categories := .Params.friend_categories | default slice -}}
+  {{- range hugo.Data.links -}}
+    {{- if not (in $categories .category) -}}{{ $categories = $categories | append .category }}{{- end -}}
+  {{- end -}}
+  {{- $tones := slice "aqua" "blue" "gold" "lilac" "jade" "rose" "orange" "iris" -}}
   <div class="site-page friend-page">
     <section class="content-panel glass-panel" aria-labelledby="friends-title">
-      <header class="section-heading"><h1 id="friends-title">友链</h1></header>
+      {{ partial "atlas-heading.html" (dict "id" "friends-title" "title" "友链与资源" "intro" .Description "code" "BEACONS" "count" (len hugo.Data.links)) }}
+      <div class="beacon-tools">
+      <input type="search" data-friend-query aria-label="搜索资源" placeholder="搜索站点、简介或域名" autocomplete="off" hidden>
       <nav class="topic-links friend-filters" aria-label="链接分类筛选">
         <button class="active" type="button" data-friend-filter="all" aria-pressed="true">全部</button>
-        {{ range .Params.friend_categories }}<button type="button" data-friend-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
-      </nav>
-      <p class="sr-only friend-filter-status" aria-live="polite">全部 {{ len hugo.Data.links }} 个站点</p>
-      {{- range .Params.friend_categories -}}
-        {{- $category := . -}}
-        <section class="friend-category" data-friend-category="{{ $category }}">
-          <h2>{{ $category }}</h2>
+        {{ range $i, $category := $categories }}<button type="button" data-tone="{{ index $tones (mod $i (len $tones)) }}" data-friend-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+      </nav></div>
+      <p class="friend-filter-status" aria-live="polite">全部 {{ len hugo.Data.links }} 个站点</p>
+      {{- range $i, $category := $categories -}}
+        <section class="friend-category" data-tone="{{ index $tones (mod $i (len $tones)) }}" data-friend-category="{{ $category }}">
+          <h2><small>{{ printf "%02d" (add $i 1) }}</small>{{ $category }} <span></span></h2>
           <ul class="friend-links">
             {{- range where hugo.Data.links "category" $category -}}
               {{- $siteURL := urls.Parse .url -}}
               <li class="friend-card">
                 <a href="{{ .url }}" target="_blank" rel="noopener nofollow noreferrer">
-                  <span class="friend-card-top"><span class="friend-name">{{ .name }}</span><span class="friend-arrow" aria-hidden="true">↗</span></span>
+                  <span class="friend-card-top"><span class="site-initial" aria-hidden="true">{{ upper (substr .name 0 1) }}<img loading="lazy" alt="" referrerpolicy="no-referrer" src="{{ .icon | default (printf "https://%s/favicon.ico" $siteURL.Host) }}"></span><span class="friend-name">{{ .name }}</span><span class="friend-arrow" aria-hidden="true">↗</span></span>
                   <span class="friend-desc">{{ .desc }}</span>
                   <span class="friend-domain">{{ $siteURL.Host }}</span>
                 </a>
@@ -25,9 +31,10 @@
           </ul>
         </section>
       {{- end -}}
+      <button class="primary-link" type="button" data-clear-friends hidden>清除筛选</button>
     </section>
     {{- with .Params.application -}}
-      <section class="content-panel glass-panel link-application"><header class="section-heading"><h2>{{ .title }}</h2><a href="{{ .contact }}">联系我 ↗</a></header><p>{{ .description }}</p><ul class="detail-list">{{ range .principles }}<li>{{ . }}</li>{{ end }}</ul></section>
+      <section class="content-panel glass-panel link-application"><header class="section-heading"><h2>{{ .title }}</h2>{{ partial "contact-link.html" (dict "url" .contact "label" "联系我") }}</header><p>{{ .description }}</p><ul class="detail-list">{{ range .principles }}<li>{{ . }}</li>{{ end }}</ul></section>
     {{- end -}}
   </div>
 {{- end -}}

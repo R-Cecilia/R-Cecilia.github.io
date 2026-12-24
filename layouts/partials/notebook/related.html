@@ -1,0 +1,10 @@
+{{- $links := partialCached "notebook/associations.html" . -}}
+{{- $heading := cond (eq .Section "courses") "关联主题" "相关课程与笔记" -}}
+{{- with index $links .RelPermalink -}}
+  <nav class="related-notes" aria-label="{{ $heading }}">
+    <strong>{{ $heading }}</strong>
+    {{ range . }}
+      <a href="{{ .RelPermalink }}">{{ if .IsPage }}{{ (partial "notebook/book.html" .).Title }} · {{ end }}{{ .Title }} ↗</a>
+    {{ end }}
+  </nav>
+{{- end -}}

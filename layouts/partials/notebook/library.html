@@ -1,0 +1,53 @@
+{{- $library := partialCached "notebook/catalog.html" . -}}
+{{- $books := $library.books -}}
+<section class="notebook-library home-section" id="notebooks" tabindex="-1" aria-labelledby="notes-title">
+  {{ if .IsHome }}{{ partial "home/constellation.html" . }}{{ end }}
+  <div class="section-inner">
+    {{ if .IsHome }}{{ partial "home/butterfly.html" "guide" }}{{ end }}
+    <div class="section-heading-home chapter-title">
+      {{ if .IsHome }}
+        <span class="chapter-name" aria-hidden="true" lang="en">Notebooks<span class="chapter-star"></span></span>
+      {{ end }}
+      <h2 id="notes-title">{{ if .IsHome }}<b aria-hidden="true">02</b>{{ end }}{{ if .IsHome }}<a href="{{ "notes/" | relLangURL }}">笔记库</a>{{ else }}笔记库{{ end }}</h2>
+      <span class="library-stats">{{ len $books }} 个分类 · {{ len $library.pages }} 篇笔记</span>
+      <button type="button" data-layout aria-controls="books" hidden>列表视图</button>
+    </div>
+    {{ if $library.courses }}
+      <div class="library-types" hidden role="group" aria-label="笔记类型">
+        {{ range slice (slice "all" "全部") (slice "notes" "主题笔记") (slice "courses" "课程笔记") }}
+          <button type="button" data-library-type="{{ index . 0 }}" aria-controls="books" aria-pressed="{{ eq (index . 0) "all" }}">{{ index . 1 }}</button>
+        {{ end }}
+      </div>
+    {{ end }}
+    {{ if gt (len $books) 6 }}
+      <input hidden type="search" class="book-filter" aria-label="筛选笔记分类" placeholder="按名称或简介筛选分类" aria-controls="books">
+    {{ end }}
+    {{ if or $library.courses (gt (len $books) 6) }}
+      <p hidden role="status" class="book-none">未找到匹配的分类</p>
+    {{ end }}
+    <ul class="notebook-directory" id="books">
+      {{- range $i, $book := $books -}}
+        {{- $articles := .RegularPagesRecursive -}}
+        {{- $subCount := len .Sections -}}
+        <li class="notebook-card glass-panel" data-kind="{{ .Section }}" data-total="{{ len $articles }}" data-tone="{{ partial "notebook/tone.html" $book }}">
+          <a class="notebook-link" href="{{ .RelPermalink }}">
+            <span class="book-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <span class="book-art">
+              {{ if $.IsHome }}<span class="book-orbit" aria-hidden="true"></span>{{ end }}
+              {{ partial "notebook/emblem.html" $book }}
+            </span>
+            <div class="notebook-copy">
+              <h3>{{ .Title }}</h3>
+              {{- with .Params.summary_short | default .Description }}<p>{{ . }}</p>{{ end -}}
+            </div>
+            <span class="notebook-count"><span class="book-amount">{{ if or $subCount $articles }}{{ if $subCount }}<span class="book-groups">{{ $subCount }} 个小类 · </span>{{ end }}{{ printf "%02d" (len $articles) }} 篇笔记{{ else }}待补充{{ end }}</span>{{ partial "notebook/status.html" $book }}</span>
+            <svg class="book-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+        </li>
+      {{- else -}}
+        <li class="empty-state">暂无笔记</li>
+      {{- end -}}
+    </ul>
+    {{ if .IsHome }}<a class="chapter-next" href="#recent" aria-label="向下滚动至最近更新"><svg aria-hidden="true" viewBox="0 0 40 32"><path d="m7 10 13 9 13-9M13 20l7 5 7-5"/></svg></a>{{ end }}
+  </div>
+</section>

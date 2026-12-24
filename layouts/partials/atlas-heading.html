@@ -1,0 +1,28 @@
+<header class="atlas-heading">
+  <div>
+    <small class="eyebrow">{{ .code }}　 /　 {{ printf "%02d" .count }}</small>
+    <h1 id="{{ .id }}">{{ .title }}</h1>
+    <p>{{ .intro }}</p>
+  </div>
+  <svg viewBox="0 0 360 180" aria-hidden="true" fill="none" stroke="currentColor">
+    <g transform="translate(180 90)">
+      <g transform="rotate(-18)">
+        <ellipse rx="177" ry="38" opacity=".48"/>
+        <ellipse rx="146" ry="29" stroke-dasharray="3 6" opacity=".55"/>
+        <circle cx="-146" r="4" fill="currentColor"/>
+        <circle cx="175" cy="6" r="3" fill="currentColor"/>
+      </g>
+      <circle r="78" opacity=".33"/>
+      <circle r="66" stroke-dasharray="1 5.91" stroke-width="4"/>
+      <circle r="56" fill="var(--surface)" stroke-opacity=".52"/>
+      {{ if eq .code "BEACONS" }}
+        <path d="M-22 -22a31 31 0 0 0 0 44m44 0a31 31 0 0 0 0-44M-31 -31a44 44 0 0 0 0 62m62 0a44 44 0 0 0 0-62" stroke-width="2"/>
+        <path d="M0 -29L5 -5 20 0 5 5 0 29 -5 5 -20 0 -5 -5Z" fill="currentColor"/>
+      {{ else }}
+        <path d="M0 -45v6M45 0h-6M0 45v-6M-45 0h6M-20 -20L0 0 25 -32" stroke-width="3"/>
+        <circle r="4" fill="currentColor"/>
+      {{ end }}
+      <path d="M96 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z" fill="var(--moon,#ffda89)" stroke="none"/>
+    </g>
+  </svg>
+</header>

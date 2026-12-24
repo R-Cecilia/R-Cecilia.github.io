@@ -1,0 +1,19 @@
+{{- if eq .Section "courses" -}}
+  {{- $labels := dict "learning" "学习中" "paused" "暂停学习" "completed" "已完成" -}}
+  {{- $state := .Params.course_status | default "learning" | printf "%v" -}}
+  {{- if not (isset $labels $state) }}{{ $state = "learning" }}{{ end -}}
+  <span class="course-status" data-s="{{ $state }}">
+    <svg viewBox="0 0 28 28" aria-hidden="true">
+      <circle class="ring" cx="14" cy="14" r="10.5"/>
+      {{ if eq $state "learning" }}
+        <path class="spark" fill="currentColor" d="M14 7Q15 13 21 14Q15 15 14 21Q13 15 7 14Q13 13 14 7"/><g class="comet"><path d="M14 3.5A10.5 10.5 0 0 1 24.5 14" stroke="currentColor" stroke-width="1.7" fill="none"/><circle cx="24.5" cy="14" r="4.5" fill="currentColor" opacity=".17"/><circle cx="24.5" cy="14" r="2.4" fill="currentColor"/></g>
+      {{ else if eq $state "paused" }}
+        <path class="bars" d="M11.5 10v8M16.5 10v8" stroke="currentColor" stroke-width="2.5"/><circle class="park" cx="21.42" cy="6.58" r="2.1" fill="currentColor"/>
+      {{ else }}
+        <path class="check" d="m8.5 14 3.8 4 7.2-8" fill="none" stroke="currentColor" stroke-width="2.3"/><path class="glint" d="M22 1Q23 5 27 6Q23 7 22 11Q21 7 17 6Q21 5 22 1" fill="currentColor"/>
+      {{ end }}
+    </svg>
+    <span aria-hidden="true" lang="en">{{ title $state }}</span>
+    <span class="sr-only">{{ index $labels $state }}</span>
+  </span>
+{{- end -}}

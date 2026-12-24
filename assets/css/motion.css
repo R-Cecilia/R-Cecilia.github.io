@@ -1,0 +1,96 @@
+/* Motion shared by the landing page, notebook reader and standalone pages. */
+:root {
+  --motion-tap: 90ms;
+  --motion-control: 170ms;
+  --motion-panel: 230ms;
+  --motion-page: 310ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #header-nav { view-transition-name: masthead; }
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-page);
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-group(masthead) { z-index: 2; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: page-enter var(--motion-page) var(--ease) both; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+  @keyframes page-enter { from { opacity: 0; transform: translateY(8px) } }
+
+  /* Keep the current reading position visually fixed during palette changes. */
+  html.switching-theme::view-transition-new(root) {
+    animation: soft-in var(--motion-panel) ease-out both;
+  }
+  html.switching-theme::view-transition-group(*) { animation-duration: var(--motion-panel); }
+
+  /* The library crossfades in place, independently of route transitions. */
+  html.switching-books::view-transition-group(*) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(.22,.75,.22,1);
+  }
+  html.switching-books::view-transition-new(root) {
+    animation: soft-in 330ms ease-in-out both;
+  }
+  html.switching-books::view-transition-group(masthead) { z-index: 3; }
+
+  #appearance:not([hidden]), .note-search[open] {
+    animation: panel-in var(--motion-panel) var(--ease);
+  }
+  #appearance { transform-origin: top right; }
+  #mobile-nav[open] { animation: drawer-in var(--motion-panel) var(--ease); }
+  :is(#mobile-nav,.note-search)[open]::backdrop { animation: soft-in var(--motion-control) ease-out; }
+  @keyframes panel-in { from { opacity: 0; translate: 0 -8px; scale: .99 } }
+  @keyframes drawer-in { from { opacity: .35; translate: -28px 0 } }
+  @keyframes soft-in { from { opacity: 0 } }
+
+  :is(#main-nav,#sub-nav,.contact-links,.search-nav,.search-results,.notebook-pagination,
+    .sidebar-menu,.notebook-chapters,.orbit-toc,.dossier-library,.lost-actions) a,
+  .content-row, .content-title, .book-row, .primary-link, .start-book,
+  .friend-card > a, .friend-arrow, .kn-read, .chapter-toggle, .theme-picker button,
+  .friend-filters button, .kn-zoom button, .kn-seg-item, .orbit-top, .focus-toggle,
+  .code-right-wrap button, .note-search button, .nav-icon {
+    transition-property: color, background-color, border-color, box-shadow, scale, translate;
+    transition-timing-function: var(--ease);
+    transition-duration: var(--motion-control);
+  }
+  .friend-card > a { transition-property: transform, border-color, box-shadow, scale; }
+  .friend-card a:is(:focus-visible,:hover) .friend-arrow { translate: 2px -2px; }
+  :is(.book-row,.cover-actions a):focus-visible svg { transform: translateX(4px); }
+  :is(#header-nav,#main,#mobile-nav,.kn,.note-search) button:enabled:active,
+  :is(.primary-link,.start-book,.kn-read,.search-nav a,.notebook-pagination a,
+    .contact-links a,.hero-actions a,.friend-card > a):active {
+    scale: .975;
+    transition-duration: var(--motion-tap);
+  }
+  .orbit-top:not([hidden]) { animation: soft-in var(--motion-control) ease-out; }
+}
+
+/* A keyboard selection should be as clear as a pointer hover. */
+:where(a,button,summary,select,input):focus-visible {
+  outline: 2px solid var(--ink,var(--stellar-primary-strong));
+  outline-offset: 3px;
+}
+:is(.content-row,.book-row):focus-within, .sidebar-menu a:focus-visible,
+.search-nav a:focus-visible, #appearance button:focus-visible {
+  background-color: var(--selected);
+}
+:is(.notebook-chapters,.search-nav,.kn-seg,.notebook-pagination) :focus-visible {
+  outline-offset: -3px;
+}
+:is(.archive-tools,.beacon-tools) :is(input,select):focus-visible {
+  border-color: var(--stellar-primary-strong);
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(.orbit-search,.contact-links a,.notebook-pagination a,.lost-actions a:not(.primary-link)):hover {
+    color: var(--ink,var(--stellar-primary-strong));
+  }
+  .sidebar-menu a:hover, .orbit-toc a:hover { background-color: var(--selected); }
+  @media (prefers-reduced-motion: no-preference) {
+    .search-nav a:hover, .contact-links a:hover, .notebook-pagination a:hover { translate: 0 -2px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-brand:hover svg, .friend-card a:hover .site-initial,
+  .cover-actions a:hover svg, .book-row:hover svg { transform: none; }
+}
