@@ -28,11 +28,11 @@ relations: ["/notes/algorithms/greedy/fractional/"]
 
 目标函数：
 \[
-\boxed{\max\sum*{i=1}^{n}v_ix_i}
+\boxed{\max\sum_{i=1}^{n}v_ix_i}
 \]
 约束条件：
 \[
-\boxed{\sum*{i=1}^{n}w_ix_i\leq C}
+\boxed{\sum_{i=1}^{n}w_ix_i\leq C}
 \]
 以及：
 \[

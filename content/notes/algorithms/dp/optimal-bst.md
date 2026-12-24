@@ -60,7 +60,7 @@ d+1
 因此，成功查找对期望代价的贡献为：
 \[
 \boxed{
-\sum\_{i=1}^{n}
+\sum_{i=1}^{n}
 (\operatorname{depth}(k_i)+1)b_i
 }
 \]
@@ -90,7 +90,7 @@ d+1
 失败查找对期望代价的贡献为：
 \[
 \boxed{
-\sum\_{i=0}^{n}
+\sum_{i=0}^{n}
 \operatorname{depth}(d_i)a_i
 }
 \]
@@ -102,18 +102,17 @@ d+1
 \[
 \boxed{
 P(T)=
-\sum\_{i=1}^{n}
-(\operatorname{depth}\_T(k_i)+1)b_i
-
-- \sum*{i=0}^{n}
-  \operatorname{depth}\_T(d_i)a_i
-  }
-  \]
-  同时满足概率归一化条件：
-  \[
-  \sum*{i=1}^{n}b*i+
-  \sum*{i=0}^{n}a_i=1
-  \]
+\sum_{i=1}^{n}
+(\operatorname{depth}_T(k_i)+1)b_i+
+\sum_{i=0}^{n}
+\operatorname{depth}_T(d_i)a_i
+}
+\]
+同时满足概率归一化条件：
+\[
+\sum_{i=1}^{n}b_i+
+\sum_{i=0}^{n}a_i=1
+\]
 
 ## 4 最优子结构性质分析
 
@@ -121,7 +120,7 @@ P(T)=
 
 假设现在有一段连续的有序关键字：
 \[
-k*i,k*{i+1},\ldots,k_j
+k_i,k_{i+1},\ldots,k_j
 \]
 我们选择其中的 \(k_r\) 作为根节点。
 
@@ -158,18 +157,18 @@ i\leq r\leq j
 \]
 其中包含的成功查找概率为：
 \[
-b*i,b*{i+1},\ldots,b*j
+b_i,b_{i+1},\ldots,b_j
 \]
 失败查找概率为：
 \[
-a*{i-1},a*i,\ldots,a_j
+a_{i-1},a_i,\ldots,a_j
 \]
 因此定义：
 \[
 \boxed{
 W(i,j)=
-\sum*{t=i}^{j}b*t+
-\sum*{t=i-1}^{j}a_t
+\sum_{t=i}^{j}b_t+
+\sum_{t=i-1}^{j}a_t
 }
 \]
 表示这个子问题所包含的全部查找概率之和。
@@ -193,9 +192,9 @@ W(2,3)=a_1+b_2+a_2+b_3+a_3
 
 区间[i,j]的最小查找代价为：
 \[
-\boxed{m(i,j)=W(i,j)p*{ij}}
+\boxed{m(i,j)=W(i,j)p_{ij}}
 \]
-其中 \(p*{ij}\) 是在查找落入该区间的条件下，这棵最优子树的平均查找代价。
+其中 \(p_{ij}\) 是在查找落入该区间的条件下，这棵最优子树的平均查找代价。
 
 为了方便理解，可以直接将 \(m(i,j)\) 理解为：
 
@@ -248,7 +247,7 @@ r=i,i+1,\ldots,j
 \[
 \boxed{
 m(i,j)=W(i,j)+
-\min\_{i\leq r\leq j}
+\min_{i\leq r\leq j}
 \left\{
 m(i,r-1)+m(r+1,j)
 \right\}
@@ -282,7 +281,7 @@ m(2,1)
 \]
 但是，该区间仍然具有失败查找概率，所以：
 \[
-\boxed{W(i,i-1)=a\_{i-1}}
+\boxed{W(i,i-1)=a_{i-1}}
 \]
 
 另外，对于只有一个关键字的情况：
@@ -295,7 +294,7 @@ m(i,i)=0+0+W(i,i)
 \]
 因此：
 \[
-m(i,i)=a\_{i-1}+b_i+a_i
+m(i,i)=a_{i-1}+b_i+a_i
 \]
 
 ### 6.2 计算顺序

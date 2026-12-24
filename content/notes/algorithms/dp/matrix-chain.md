@@ -42,7 +42,7 @@ A_1A_2A_3A_4
 
 递推关系：
 \[
-P(n)=\sum\_{k=1}^{n-1}P(k)P(n-k)
+P(n)=\sum_{k=1}^{n-1}P(k)P(n-k)
 \]
 其增长速度是指数级的。
 
@@ -52,11 +52,11 @@ P(n)=\sum\_{k=1}^{n-1}P(k)P(n-k)
 
 假设现在有 n 个矩阵：
 \[
-A*1,A_2,\ldots,A_n
+A_1,A_2,\ldots,A_n
 \]
 我们将连续的一段矩阵连乘记作：
 \[
-A[i:j]=A_iA*{i+1}\cdots A*j
+A[i:j]=A_iA_{i+1}\cdots A_j
 \]
 其中：
 \[
@@ -70,11 +70,11 @@ A[2:5]=A_2A_3A_4A_5
 \[
 A[i:j]
 \]
-假设某种最优计算方式在 \(A_k\) 和 \(A*{k+1}\) 之间将矩阵链分开。
+假设某种最优计算方式在 \(A_k\) 和 \(A_{k+1}\) 之间将矩阵链分开。
 
 那么整个计算过程可以表示为：
 \[
-\boxed{(A*i\cdots A_k)(A*{k+1}\cdots A_j)}
+\boxed{(A_i\cdots A_k)(A_{k+1}\cdots A_j)}
 \]
 也就是：
 \[
@@ -96,7 +96,7 @@ i\leq k<j
 
 假设整个矩阵连乘的最优计算顺序为：
 \[
-(A*i\cdots A_k)(A*{k+1}\cdots A_j)
+(A_i\cdots A_k)(A_{k+1}\cdots A_j)
 \]
 那么：
 
@@ -135,7 +135,7 @@ i\leq k<j
 \]
 表示计算矩阵链：
 \[
-A[i:j]=A*iA*{i+1}\cdots A_j
+A[i:j]=A_iA_{i+1}\cdots A_j
 \]
 所需要的最少数乘次数。
 
@@ -163,7 +163,7 @@ A_1A_2A_3A_4
 
 假设有 n 个矩阵：
 \[
-A*1,A_2,\ldots,A_n
+A_1,A_2,\ldots,A_n
 \]
 它们的维数分别为：
 \[
@@ -177,7 +177,7 @@ A_3:p_2\times p_3
 \]
 依此类推：
 \[
-A_i:p*{i-1}\times p_i
+A_i:p_{i-1}\times p_i
 \]
 因此，我们只需要一个数组：
 \[
@@ -219,7 +219,7 @@ m[k+1][j]
 
 左侧：
 \[
-A[i:k]:p*{i-1}\times p_k
+A[i:k]:p_{i-1}\times p_k
 \]
 右侧：
 \[
@@ -227,11 +227,11 @@ A[k+1:j]:p_k\times p_j
 \]
 因此，最终矩阵相乘的数乘次数为：
 \[
-p*{i-1}\times p*k\times p_j
+p_{i-1}\times p_k\times p_j
 \]
 所以，当我们选择分割点 k 时，总计算量为：
 \[
-m[i][k]+m[k+1][j]+p*{i-1}p_kp_j
+m[i][k]+m[k+1][j]+p_{i-1}p_kp_j
 \]
 但是，k 并不是固定的。
 
@@ -245,9 +245,9 @@ i,i+1,\ldots,j-1
 \[
 \boxed{
 m[i][j]=
-\min*{i\leq k<j}
+\min_{i\leq k<j}
 \left\{
-m[i][k]+m[k+1][j]+p*{i-1}p_kp_j
+m[i][k]+m[k+1][j]+p_{i-1}p_kp_j
 \right\}
 }
 \]
@@ -284,9 +284,9 @@ m[i][j]=\text{计算 }A[i:j]\text{ 的最少数乘次数}
 状态转移方程：
 \[
 m[i][j]=
-\min*{i\leq k<j}
+\min_{i\leq k<j}
 \left\{
-m[i][k]+m[k+1][j]+p*{i-1}p_kp_j
+m[i][k]+m[k+1][j]+p_{i-1}p_kp_j
 \right\}
 \]
 初始化：
