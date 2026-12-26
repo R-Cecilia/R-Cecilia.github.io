@@ -6,7 +6,7 @@ weight: 6
 status: learned
 draft: false
 date: '2026-12-15T19:45:59+08:00'
-lastmod: '2026-12-15T19:45:59+08:00'
+lastmod: '2026-12-26T14:13:07+08:00'
 aliases: ["/notes/数据结构与算法设计/sort/05_quick-sort/"]
 ---
 # 快速排序（Quick Sort） {#快速排序quick-sort}
@@ -59,9 +59,9 @@ int Partition(vector<int>& arr,int low,int high){
 
 void Qsort(vector<int>& arr , int low,int high){
     //递归结束条件
-    if(low < igh){
+    if(low < high){
         //完成一次划分，获得枢轴的最终位置
-        int pivotloc = Patition(arr,low,high);
+        int pivotloc = Partition(arr,low,high);
 
         //递归处理枢轴左子树
         Qsort(arr,low,pivotloc-1);
@@ -73,7 +73,7 @@ void Qsort(vector<int>& arr , int low,int high){
 
 void QuickSort(vector<int>& arr){
     if(arr.size() > 1)
-        QSort(arr,0,arr.size()-1);
+        Qsort(arr,0,arr.size()-1);
 }
 ```
 

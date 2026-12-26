@@ -6,7 +6,7 @@ weight: 2
 status: learned
 draft: false
 date: '2026-12-15T21:47:07+08:00'
-lastmod: '2026-12-18T19:22:51+08:00'
+lastmod: '2026-12-26T14:13:07+08:00'
 relations: ["/notes/algorithms/divide/recursion/"]
 ---
 # 斐波那契数列
@@ -111,3 +111,5 @@ long long fib(int n) {
 2. 初始化：最小规模的状态是什么？
 3. 状态转移：如何由之前的状态得到当前状态？
 4. 遍历顺序：按照什么顺序计算？
+
+如果只求第 n 项，计算下一项只依赖前两项。令 `a=0,b=1`，连续执行 n 次 `long long t=a+b; a=b; b=t;`，最后返回 a。这样时间仍为 \(O(n)\)，辅助空间降为 \(O(1)\)。使用固定宽度整数时要注意中间结果也可能溢出。

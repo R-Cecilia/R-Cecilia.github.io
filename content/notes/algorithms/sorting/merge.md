@@ -6,7 +6,7 @@ weight: 9
 status: learned
 draft: false
 date: '2026-12-15T19:46:21+08:00'
-lastmod: '2026-12-15T19:46:21+08:00'
+lastmod: '2026-12-26T14:13:07+08:00'
 aliases: ["/notes/数据结构与算法设计/sort/08_merge-sort/"]
 ---
 # 归并排序（Merge Sort） {#归并排序-merge-sort}
@@ -65,7 +65,7 @@ void MSort(vector<int>& arr,vector<int>& temp,int left,int right){
     }
 
     //从中间位置拆分
-    int mid=(right - left) / 2;
+    int mid=left+(right - left) / 2;
 
     //递归排序左侧子数组
     MSort(arr, temp, left,mid);
@@ -79,7 +79,7 @@ void MSort(vector<int>& arr,vector<int>& temp,int left,int right){
 
 //递归归并排序
 void MergeSort(vector<int>& arr){
-    int n=arr.sie();
+    int n=arr.size();
 
     if(n <= 1)
         return;

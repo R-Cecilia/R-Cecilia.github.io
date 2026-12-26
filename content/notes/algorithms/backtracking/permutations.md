@@ -2,11 +2,11 @@
 title: 全排列问题
 description: 通过交换和撤销选择枚举全排列。
 keywords: []
-weight: 1
+weight: 2
 status: learned
 draft: false
 date: '2026-12-15T21:46:28+08:00'
-lastmod: '2026-12-15T21:46:28+08:00'
+lastmod: '2026-12-26T14:13:07+08:00'
 ---
 # 全排列问题
 

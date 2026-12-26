@@ -6,7 +6,7 @@ weight: 3
 status: learned
 draft: false
 date: '2026-12-15T19:45:38+08:00'
-lastmod: '2026-12-15T19:45:38+08:00'
+lastmod: '2026-12-26T14:13:07+08:00'
 aliases: ["/notes/数据结构与算法设计/sort/02_binary-inseretion-sort/"]
 relations: ["/notes/algorithms/search/binary/"]
 ---
@@ -39,11 +39,11 @@ void BinaryInsertionSort(vector<int>& a){
 
         //在已经有序的区间进行二分查找
         int low=0;
-        int high=length-1;
+        int high=i-1;
         int key=a[i];
 
         while(low <= high){
-            int mid=(high - low) / 2;
+            int mid=low+(high - low) / 2;
 
             if(key<a[mid])
                 high=mid-1;
@@ -63,7 +63,7 @@ void BinaryInsertionSort(vector<int>& a){
 ```
 
 复杂度分析：
-最好时间复杂度 \(O(n\log n)\)
+最好时间复杂度 \(O(n)\)，这里已经有序时会直接跳过查找。若每一轮都执行折半查找，则为 \(O(n\log n)\)。
 平均时间复杂度 \(O(n^2)\)
 最坏时间复杂度 \(O(n^2)\)
 空间复杂度 \(O(1)\)
