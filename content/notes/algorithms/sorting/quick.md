@@ -6,7 +6,7 @@ weight: 6
 status: learned
 draft: false
 date: '2026-12-15T19:45:59+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/sort/05_quick-sort/"]
 ---
 # 快速排序（Quick Sort） {#快速排序quick-sort}
@@ -111,3 +111,35 @@ T(n)=O(n^2)
 2. 取最后一个元素。
 3. 取中间位置的元素。
 4. 比较这三个元素，选择大小居中的元素作为枢轴。
+
+## 用栈实现非递归快速排序
+
+递归调用需要记住哪些信息？一次划分结束后，枢轴已经就位，只需要记住还没排好序的区间左右端点。用栈保存这些区间，就能把递归改成循环。
+
+```C++
+void QuickSortIterative(vector<int>& a){
+    if(a.size()<2) return;
+    stack<pair<int,int>> s;
+    s.push({0,int(a.size())-1});
+    while(!s.empty()){
+        auto [l,r]=s.top();
+        s.pop();
+        int p=Partition(a,l,r);
+        pair<int,int> left={l,p-1},right={p+1,r};
+        if(p-l<r-p) swap(left,right);
+        // 交换后 left 表示较大的区间，较小的后入栈
+        if(left.first<left.second) s.push(left);
+        if(right.first<right.second) s.push(right);
+    }
+}
+```
+
+例如 `4 1 5 2 3`，第一次以 4 为枢轴，右端的 3 填到最左边，左边的 5 填到最右边，再把 2 填到中间。两指针相遇时放回 4。
+
+| 弹出区间（下标从 0 开始） | 枢轴 | 划分结果 | 栈中待处理区间 |
+| --- | --- | --- | --- |
+| [0,4] | 4 | 3 1 2 **4** 5 | [0,2] |
+| [0,2] | 3 | 2 1 **3** 4 5 | [0,1] |
+| [0,1] | 2 | 1 **2** 3 4 5 | 空 |
+
+为什么较大的区间先压栈？较小的一边先处理，每多搁置一个大区间，当前要处理的规模就至少减半。因此待处理栈最多用 \(O(\log n)\) 空间。若每趟都有一边为空，只压另一边，栈也不会一直增长。但比较次数仍可能达到 \(n(n-1)/2\)，最坏时间还是 \(O(n^2)\)。

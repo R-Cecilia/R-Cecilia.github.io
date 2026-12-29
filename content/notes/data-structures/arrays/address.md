@@ -6,7 +6,7 @@ weight: 1
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 ---
 # 数组的顺序表示和矩阵压缩
 
@@ -58,3 +58,58 @@ j(j-1)/2+i-1,&i<j
 | 上三角 | 按列 | \(j(j-1)/2+i-1\) |
 
 对角矩阵只需存主对角线。若非零元还可以出现在紧邻的两条对角线上，就是三对角矩阵。带内满足 \(\lvert i-j\rvert\le1\)，按行存储共 \(3n-2\) 个位置，\(k=2i+j-3\)。带外直接返回 0。
+
+## 4 多维数组的初始化、取值、赋值和销毁
+
+C 和 Pascal 在课件中采用行优先，Fortran 采用列优先。下面把每一维的下界固定为 0，用一维数组实现行优先的多维数组。
+
+```C++
+struct Array{
+    vector<int> base;
+    vector<size_t> bounds,constants;
+};
+bool InitArray(Array& a,const vector<int>& shape){
+    if(shape.empty() || shape.size()>8) return false;
+    Array b;
+    b.bounds.assign(shape.begin(),shape.end());
+    b.constants.resize(shape.size());
+    size_t total=1;
+    for(int i=int(shape.size())-1;i>=0;i--){
+        if(shape[i]<=0 || total>b.base.max_size()/shape[i])
+            return false;
+        b.constants[i]=total;
+        total*=shape[i];
+    }
+    b.base.resize(total);
+    a=move(b);
+    return true;
+}
+bool Locate(const Array& a,const vector<int>& index,size_t& k){
+    if(index.empty() || index.size()!=a.bounds.size()) return false;
+    k=0;
+    for(size_t i=0;i<index.size();i++){
+        if(index[i]<0 || size_t(index[i])>=a.bounds[i]) return false;
+        k+=index[i]*a.constants[i];
+    }
+    return true;
+}
+bool Value(const Array& a,int& e,const vector<int>& index){
+    size_t k;
+    if(!Locate(a,index,k)) return false;
+    e=a.base[k];
+    return true;
+}
+bool Assign(Array& a,int e,const vector<int>& index){
+    size_t k;
+    if(!Locate(a,index,k)) return false;
+    a.base[k]=e;
+    return true;
+}
+void DestroyArray(Array& a){ a=Array{}; }
+```
+
+例如 `InitArray(a,{2,3,4})`，从最后一维向前计算，得到常量表 `(12,4,1)`。`Assign(a,86,{1,2,3})` 写入下标 \(1\times12+2\times4+3=23\) 的单元，再用 `Value(a,e,{1,2,3})` 取回 86。
+
+为什么要逐维检查？下标 `(0,3,0)` 算出的偏移量为 12，虽然还在 24 个单元之内，但第二维已经越界，它会误写到 `(1,0,0)`。因此不能只检查最后的偏移量。
+
+这里沿用课件最多 8 维的设置。设维数为 d，元素总数为 N，初始化步长需 \(O(d)\)，为 N 个整数置初值需 \(O(N)\)，一次读写需 \(O(d)\)。销毁时数据区、各维长度和步长表一起释放。

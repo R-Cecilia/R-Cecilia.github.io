@@ -2,11 +2,11 @@
 title: 图的遍历
 description: 从图中某一顶点出发，访问图中其余顶点，且使每个顶点仅被访问一次，就叫作图的遍历。
 keywords: []
-weight: 3
+weight: 4
 status: learned
 draft: false
 date: '2026-12-15T20:34:45+08:00'
-lastmod: '2026-12-15T20:34:45+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/graph/03_图的遍历/"]
 ---
 # 图的遍历
@@ -17,17 +17,19 @@ aliases: ["/notes/数据结构与算法设计/graph/03_图的遍历/"]
 
 DFS（Depth First Search）的特点是：
 
+以下使用[图的存储](/notes/data-structures/graph/storage/)中的 ALGraph、ArcNode 和 MAXN。初始化后先填好各顶点的 data，再添加边。
+
 沿着一条路径尽可能深入，直到无法继续，然后回退，寻找其他尚未访问的邻接点。
 
 ```C++
-bool visited[MAXIN]
+bool visited[MAXN];
 
 void dfs(ALGraph& G,int v){
     //访问当前节点
     cout<<G.vertices[v].data<<" ";
     visited[v]=true;
 
-    //遍历当前顶点的领接链表
+    //遍历当前顶点的邻接链表
     ArcNode* p=G.vertices[v].firstarc;
 
     while(p != nullptr){
@@ -76,10 +78,10 @@ void DFSTraverse(ALGraph& G) {
 
 ```C++
 void bfs(ALGraph& G,int v){
-    queue<int> Q
+    queue<int> Q;
 
     //访问起始顶点
-    cout<<G.vertices[v].data<<" "<<;
+    cout<<G.vertices[v].data<<" ";
     visited[v]=true;
     Q.push(v);
 
@@ -151,7 +153,7 @@ DFS 和 BFS 在邻接表下的时间复杂度都是：
 \boxed{O(n+e)}
 \]
 
-使用领接矩阵时：
+使用邻接矩阵时：
 邻接矩阵中，每个顶点对应一整行。
 
 当访问某个顶点时，需要扫描这一行的全部 \(n\) 个元素，才能找到它的所有邻接点。
@@ -200,3 +202,28 @@ O(n)
 对于非连通图，则会得到生成森林。
 
 注意，遍历生成树不一定是最小生成树。
+
+## 同一张图的 DFS 和 BFS
+
+后面几篇图算法都用下面这张无向带权图。两种遍历暂时忽略权值，约定从 B 出发，每个顶点按字母升序检查邻接点。
+
+```text
+边       AB  AC  BC  BD  CD  CE  DE  DF  EF
+权值      4   2   1   5   8  10   2   6   3
+```
+
+DFS 先从 B 访问 A，再从 A 到 C。C 的邻接点 A、B 都已经访问过，接着走 D、E、F。得到序列 **B A C D E F**，树边为 BA、AC、CD、DE、EF。
+
+BFS 在入队时标记。队首写在左边。
+
+| 刚出队 | 本次发现 | 操作后的队列 |
+| --- | --- | --- |
+| 初始 | B | B |
+| B | A、C、D | A C D |
+| A | 无 | C D |
+| C | E | D E |
+| D | F | E F |
+| E | 无 | F |
+| F | 无 | 空 |
+
+BFS 序列也是 **B A C D E F**，树边却是 BA、BC、BD、CE、DF。访问顺序相同并不能推出生成树相同。若改从 A 出发，DFS 依次走 A、B、C、D、E、F；BFS 从 A 先发现 B、C，再由 B 发现 D，由 C 发现 E。若从 E 出发，DFS 为 **E C A B D F**，BFS 为 **E C D F A B**，两种次序的区别就更明显。

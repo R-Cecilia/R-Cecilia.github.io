@@ -6,7 +6,7 @@ weight: 8
 status: learned
 draft: false
 date: '2026-12-15T19:46:14+08:00'
-lastmod: '2026-12-15T19:46:14+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/sort/07_heap-sort/"]
 ---
 # 堆排序（Heap Sort） {#堆排序heap-sort}
@@ -63,7 +63,7 @@ aliases: ["/notes/数据结构与算法设计/sort/07_heap-sort/"]
 - 堆排序：通过大顶堆直接获取最大元素。
   两者最大的区别在于寻找最大元素的效率。
 
-  ## 建堆与核心算法
+## 建堆与核心算法
 
 核心算法 HeapAdjust（向下调整）
 它的基本前提是：
@@ -169,3 +169,46 @@ S(n)=O(1)
 \]
 
 稳定度：堆排序是不稳定排序
+
+## 为什么自底向上建堆只要线性时间？
+
+一次向下调整最坏需要 \(O(\log n)\)，但不是每个结点都能走到最底层。叶子不需要调整，倒数第二层最多向下走 1 层，倒数第三层最多走 2 层。
+
+用 1 开始的编号，至少能向下走 j 层的结点，其最左侧第 j 层后代编号满足 \(2^ji\le n\)。所以能走第 j 步的结点至多有 \(\lfloor n/2^j\rfloor\) 个。把所有结点可能走的步数加起来：
+\[
+\sum_{j=1}^{\lfloor\log_2 n\rfloor}\left\lfloor\frac n{2^j}\right\rfloor
+\le n\left(\frac12+\frac14+\frac18+\cdots\right)=n
+\]
+另外还要依次处理约一半的非叶子结点，建堆总时间为 \(\Theta(n)\)。
+
+## 堆的插入、取顶和删除
+
+已有向下调整 HeapAdjust，删除最大值时只需把最后一个元素搬到根，再向下调整。新插入的元素放在末尾，它没有孩子，只可能比双亲大，所以向上调整。
+
+```C++
+void HeapPush(vector<int>& a,int x){
+    a.push_back(x);
+    int i=int(a.size())-1;
+    while(i>0){
+        int p=(i-1)/2;
+        if(a[p]>=x) break;
+        a[i]=a[p];
+        i=p;
+    }
+    a[i]=x;
+}
+bool HeapTop(const vector<int>& a,int& x){
+    if(a.empty()) return false;
+    x=a[0];
+    return true;
+}
+bool HeapPop(vector<int>& a,int& x){
+    if(!HeapTop(a,x)) return false;
+    a[0]=a.back();
+    a.pop_back();
+    if(!a.empty()) HeapAdjust(a,0,int(a.size()));
+    return true;
+}
+```
+
+例如大顶堆 `5 3 4 2 1` 插入 6。6 先和下标 2 的 4 比，再和下标 0 的 5 比，最后得到 `6 3 5 2 1 4`。删除 6 时让 4 补到根，再和较大的孩子 5 调换，恢复为 `5 3 4 2 1`。取顶 \(O(1)\)，上下调整均为 \(O(\log n)\)，另需考虑 vector 偶尔扩容的开销。

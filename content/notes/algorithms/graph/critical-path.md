@@ -6,7 +6,7 @@ weight: 5
 status: learned
 draft: false
 date: '2026-12-15T20:35:30+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/graph/09_aoe-活动网络/"]
 relations: ["/notes/algorithms/graph/topological/"]
 ---
@@ -140,3 +140,58 @@ l(k)=Vl(j)-dur(i,j)
 2. 关键路径并不是简单地寻找某条最长路径，而是通过事件最早、最迟时间，进一步判断哪些活动真正影响工程总工期。
 
 例如 A 到 B、C 的活动各需 3、2 天，B 到 D 需 4 天，C 到 D 需 3 天。正向计算 \(Ve(D)=\max(3+4,2+3)=7\)，逆向得到 \(Vl(B)=3,Vl(C)=4\)。所以 A 到 C 最早第 0 天开始，最迟第 2 天开始，时间余量为 2 天。关键路径是 A、B、D。若存在多条关键路径，只缩短其中一条独有的活动，工期可能不变。
+
+## 从拓扑序列计算每一项活动的时间余量
+
+不能假设编号小的事件一定先发生。下面先求一次拓扑序列，再按这个序列正向求 ve，反向求 vl。每条边保存终点和非负工期，编号从 0 开始。若有多个终点，按所有终点都完成时工程才结束处理，相当于用工期为 0 的边接到一个公共汇点。
+
+```C++
+struct Activity{
+    int u,v;
+    long long early,late;
+};
+bool CriticalPath(const vector<vector<pair<int,int>>>& g,
+                  vector<Activity>& result,long long& duration){
+    result.clear(); duration=0;
+    int n=g.size();
+    if(!n) return false;
+    vector<int> indegree(n),order;
+    vector<long long> ve(n,0);
+    for(auto& row:g)
+        for(auto [v,w]:row){
+            if(v<0 || v>=n || w<0) return false;
+            ++indegree[v];
+        }
+    queue<int> q;
+    for(int i=0;i<n;i++) if(!indegree[i]) q.push(i);
+    while(!q.empty()){
+        int u=q.front(); q.pop();
+        order.push_back(u);
+        for(auto [v,w]:g[u]){
+            ve[v]=max(ve[v],ve[u]+w);
+            if(--indegree[v]==0) q.push(v);
+        }
+    }
+    if(int(order.size())!=n) return false;
+    duration=*max_element(ve.begin(),ve.end());
+    vector<long long> vl(n,duration);
+    for(int i=n-1;i>=0;i--){
+        int u=order[i];
+        for(auto [v,w]:g[u]) vl[u]=min(vl[u],vl[v]-w);
+    }
+    for(int u:order)
+        for(auto [v,w]:g[u]) result.push_back({u,v,ve[u],vl[v]-w});
+    return true;
+}
+```
+
+上面四个事件的例子，按 A、B、C、D 排列，ve 为 (0,3,2,7)，vl 为 (0,3,4,7)。把每条活动的起点最早时间和终点最迟时间代入：
+
+| 活动 | 工期 | early | late | 余量 |
+| --- | --- | --- | --- | --- |
+| AB | 3 | 0 | 0 | 0 |
+| AC | 2 | 0 | 2 | 2 |
+| BD | 4 | 3 | 3 | 0 |
+| CD | 3 | 2 | 4 | 2 |
+
+只有 AB、BD 的 early 和 late 相等。若图有环，拓扑排序无法输出全部事件，函数直接报告失败。除输出每项活动所用的空间外，辅助空间为 \(O(n)\)。

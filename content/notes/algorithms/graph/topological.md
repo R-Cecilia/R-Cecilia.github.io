@@ -6,7 +6,7 @@ weight: 4
 status: learned
 draft: false
 date: '2026-12-15T20:35:22+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/graph/08_aov-活动网络/"]
 ---
 # AOV活动网络（Active Network）
@@ -81,10 +81,11 @@ A\rightarrow B
 //indegree[v] 存储顶点 v 的入度。
 bool TopologicalSort(int n,
                      vector<vector<int>>& adj,
-                     vector<int> indegree) {
+                     vector<int> indegree,
+                     vector<int>& order) {
 
     stack<int> S;
-    vector<int> order;
+    order.clear();
 
     // 将所有入度为0的顶点入栈
     for(int i=0; i<n; i++) {
@@ -110,7 +111,11 @@ bool TopologicalSort(int n,
     }
 
     // 判断是否存在有向环
-    return order.size() == n;
+    if(int(order.size())!=n){
+        order.clear();
+        return false;
+    }
+    return true;
 }
 ```
 
@@ -125,7 +130,7 @@ bool TopologicalSort(int n,
   \boxed{O(n+e)}
   \]
 
-这是一个比较高效的图算法。
+调用时传入独立的结果数组 order。入度数组按值传入，删边不会改动原始入度。成功时 order 给出一种拓扑序列，若有环则清空不完整的序列并返回 false。
 
 ## 逆拓扑排序和栈的存储
 

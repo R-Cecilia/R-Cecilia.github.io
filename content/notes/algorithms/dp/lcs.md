@@ -6,7 +6,7 @@ weight: 4
 status: learned
 draft: false
 date: '2026-12-15T21:47:07+08:00'
-lastmod: '2026-12-18T19:22:51+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 ---
 # 最长公共子序列
 
@@ -420,8 +420,8 @@ x_i=y_j
 
 否则：
 
-- 如果 \(c[i-1][j]>c[i][j-1]\)，向上移动。
-- 如果 \(c[i-1][j]\leq c[i][j-1]\)，向左移动。
+- 如果 \(c[i-1][j]\geq c[i][j-1]\)，向上移动。
+- 如果 \(c[i-1][j]<c[i][j-1]\)，向左移动。相等时两边都可行，这里与代码一致，优先向上。
   因此，完全可以不使用 b 数组。
 
 ```C++
@@ -472,3 +472,26 @@ DP 下时间复杂度是
 \[
 \boxed{T(m,n)=O(mn)}
 \]
+
+## 9 为什么空间可以降到较短串的长度？
+
+两行数组的长度取决于列数。两个串的公共子序列长度关于输入对称，所以让短串作列，长串作行。还可以在覆盖 `dp[j]` 前保存它，留给下一格作左上角的值。
+
+```C++
+int LCSLengthOnly(string_view x,string_view y){
+    if(x.size()<y.size()) swap(x,y);
+    vector<int> dp(y.size()+1);
+    for(char a:x){
+        int diagonal=0;
+        for(size_t j=1;j<=y.size();j++){
+            int up=dp[j];
+            if(a==y[j-1]) dp[j]=diagonal+1;
+            else dp[j]=max(up,dp[j-1]);
+            diagonal=up;
+        }
+    }
+    return dp.back();
+}
+```
+
+更新之前 `dp[j]` 来自上一行，`dp[j-1]` 已属于当前行，diagonal 是上一行的左邻。每换一行都要把 diagonal 置为 0。时间仍为 \(O(mn)\)，辅助空间为 \(O(\min(m,n)+1)\)。历史状态被覆盖后，不能直接沿原来的二维表回溯出具体序列。

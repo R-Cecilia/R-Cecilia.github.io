@@ -2,11 +2,11 @@
 title: 二叉树的遍历
 description: 递归和非递归遍历、层次遍历与表达式树。
 keywords: []
-weight: 2
+weight: 3
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 ---
 # 二叉树的遍历
 
@@ -29,7 +29,7 @@ lastmod: '2026-12-26T14:13:07+08:00'
 
 ## 1 递归遍历
 
-下面的 TreeNode 包含 data、left 和 right。将输出语句移动到相应位置，就得到另外两种遍历。
+下面沿用[树和二叉树的基本操作](/notes/data-structures/trees/operations/)中的 TreeNode，包含 data、left 和 right。将输出语句移动到相应位置，就得到另外两种遍历。
 
 ```C++
 void PreOrder(TreeNode* p){
@@ -118,3 +118,59 @@ void LevelOrder(TreeNode* root){
 ```
 
 例如 A 出队后队列是 B、C，B 出队后变成 C、D、E。所有遍历的时间都是 \(O(n)\)。深度优先需要 \(O(h)\) 的栈空间，层次遍历需要 \(O(w)\) 的队列空间，其中 w 是最大层宽。
+
+## 4 只把右子树压栈的先序遍历
+
+课件的非递归算法 1 有一个特别之处，沿左边走时，只把将来还要访问的右子树根压入栈。栈底预先压一个空指针作监视哨。
+
+```C++
+void PreOrderRight(TreeNode* p){
+    stack<TreeNode*> s;
+    s.push(nullptr);
+    while(p){
+        cout<<p->data;
+        if(p->right) s.push(p->right);
+        if(p->left) p=p->left;
+        else{
+            p=s.top();
+            s.pop();
+        }
+    }
+}
+```
+
+仍用本篇开头的树。访问 A 后压 C，访问 B 后压 E，走到 D 时从栈底到栈顶依次是空指针、C、E。接下来弹 E，再弹 C。C 只有右孩子 F，先压 F，再立即弹出 F。
+
+**n 个结点时，栈的最大容量是多少？**
+
+假设某一时刻栈中有 k 个非空指针。它们指向 k 个还没访问的右孩子，另外已经访问过 k 个不同的双亲，因此 \(2k\le n\)。再算上栈底的监视哨，最大容量为
+\[
+\lfloor n/2\rfloor+1
+\]
+
+```text
+        A
+       / \
+      B   a
+     / \
+    C   b
+   / \
+  D   c
+```
+
+这棵树有 7 个结点，访问 C 后可以同时存放空指针、a、b、c。去掉 D 后剩 6 个结点，压入 c 还没弹出时同样达到 4 个位置。这里计算的是压栈后可能出现的瞬时峰值。
+
+## 5 中序遍历的首尾结点
+
+```C++
+TreeNode* FirstInOrder(TreeNode* p){
+    while(p && p->left) p=p->left;
+    return p;
+}
+TreeNode* LastInOrder(TreeNode* p){
+    while(p && p->right) p=p->right;
+    return p;
+}
+```
+
+只顺着一条链走，时间为 \(O(h)\)，辅助空间为 \(O(1)\)。如果根没有左孩子，根就是中序第一个结点，即使它有很深的右子树。

@@ -6,7 +6,7 @@ weight: 3
 status: learned
 draft: false
 date: '2026-12-15T20:35:07+08:00'
-lastmod: '2026-12-15T20:35:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 aliases: ["/notes/数据结构与算法设计/graph/06_最小生成树的kruskal算法/"]
 relations: ["/notes/data-structures/advanced/dsu/", "/notes/algorithms/greedy/principles/"]
 ---
@@ -61,3 +61,51 @@ Kruskal 的常见实现：
   \[
   \boxed{O(e\log e)}
   \]
+
+## 按边权一步一步选边
+
+沿用 [Prim 的例子](/notes/algorithms/graph/prim/)。顶点从 0 编号，按 A 到 F 对应 0 到 5。边按权值升序处理，同权边按端点编号排序。
+
+| 边 | 权值 | 选择结果 |
+| --- | --- | --- |
+| BC | 1 | 合并 B、C |
+| AC | 2 | A 加入 BC |
+| DE | 2 | 合并 D、E |
+| EF | 3 | F 加入 DE |
+| AB | 4 | A、B 已经通过 C 连通，跳过 |
+| BD | 5 | 连通 ABC 和 DEF，结束 |
+
+6 个顶点已经选出 5 条边，总权值为 \(1+2+2+3+5=13\)。其余边无需继续判断。
+
+```C++
+struct Edge{ int u,v,w; };
+bool Kruskal(int n,vector<Edge> edges,vector<Edge>& tree,long long& total){
+    tree.clear(); total=0;
+    if(n<=0) return false;
+    vector<int> parent(n),sz(n,1);
+    iota(parent.begin(),parent.end(),0);
+    auto findRoot=[&](int x){
+        while(x!=parent[x]){
+            parent[x]=parent[parent[x]];
+            x=parent[x];
+        }
+        return x;
+    };
+    sort(edges.begin(),edges.end(),[](Edge a,Edge b){
+        return tie(a.w,a.u,a.v)<tie(b.w,b.u,b.v);
+    });
+    for(auto e:edges){
+        int x=findRoot(e.u),y=findRoot(e.v);
+        if(x==y) continue;
+        if(sz[x]<sz[y]) swap(x,y);
+        parent[y]=x;
+        sz[x]+=sz[y];
+        tree.push_back(e);
+        total+=e.w;
+        if(int(tree.size())==n-1) break;
+    }
+    return int(tree.size())==n-1;
+}
+```
+
+输入时每条无向边只存一次，端点编号须在 0 到 n−1 之间。若所有边都处理完仍不足 n−1 条，返回 false。这时保留下来的 tree 是最小生成森林，total 是森林的总权值。并查集的两个优化见[并查集](/notes/data-structures/advanced/dsu/)。

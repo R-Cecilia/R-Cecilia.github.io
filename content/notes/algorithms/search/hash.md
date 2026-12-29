@@ -6,7 +6,7 @@ weight: 5
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 ---
 # 哈希查找
 
@@ -55,9 +55,9 @@ H_i=(H(key)+d_i)\bmod m
 int SearchHash(const vector<int>& a,const vector<int>& state,int key){
     int m=a.size();
     if(!m) return -1;
-    int h=(key%m+m)%m;
+    int h=int((1LL*(key%m)+m)%m);
     for(int i=0;i<m;i++){
-        int j=(h+i)%m;
+        int j=(1LL*h+i)%m;
         if(state[j]==0) break;
         if(state[j]==1 && a[j]==key) return j;
     }
@@ -74,3 +74,66 @@ int SearchHash(const vector<int>& a,const vector<int>& state,int key){
 3. 公共溢出区把冲突记录集中放入另一张表。先查基本表，不匹配时再查溢出区。
 
 装填因子 \(\alpha=n/m\) 表示记录数和表长之比。开放定址时不超过 1，链地址法可以超过 1。分布均匀、装填因子控制得当时，等值查找平均可达 \(O(1)\)，严重聚集时可能退化为 \(O(n)\)。散列表要预留空间，也不方便按关键字顺序做范围查询。
+
+## 5 开放定址表的插入与删除
+
+沿用第 3 节的 SearchHash。初始化时分配相同长度的 a 和 state，state 全为 0。约定关键字不重复，插入时遇到已删除位置先记下来，不能立刻写入。
+
+```C++
+bool InsertHash(vector<int>& a,vector<int>& state,int key){
+    int m=a.size();
+    if(!m) return false;
+    int h=int((1LL*(key%m)+m)%m),first=-1;
+    for(int i=0;i<m;i++){
+        int j=(1LL*h+i)%m;
+        if(state[j]==1 && a[j]==key) return false;
+        if(state[j]!=1 && first==-1) first=j;
+        if(state[j]==0) break;
+    }
+    if(first==-1) return false;
+    a[first]=key;
+    state[first]=1;
+    return true;
+}
+bool DeleteHash(const vector<int>& a,vector<int>& state,int key){
+    int i=SearchHash(a,state,key);
+    if(i==-1) return false;
+    state[i]=2;
+    return true;
+}
+```
+
+例如表长为 7，依次插入 14、21、28，它们分别占用 0、1、2。删除 21 后，若插入 28 时一到 1 就写入，就会出现两个 28。要继续查到下标 2，发现已有相同关键字。若插入的是 35，探测到 3 号空位后才确定没有重复，再回填 1 号位置。
+
+线性探测最多检查 m 个位置。二次探测则可能有空位也插不进去。表长为 5，先放入 0、4、1，再放 5，从 0 出发尝试 \(\pm1^2,\pm2^2,\ldots\) 只能到 0、1、4，始终访问不到 2、3。
+
+## 6 链地址法怎样修改？
+
+```C++
+struct ChainHash{
+    vector<list<int>> bucket;
+    explicit ChainHash(int m):bucket(m){} // m>0
+    int index(int x) const{
+        int m=bucket.size();
+        return int((1LL*(x%m)+m)%m);
+    }
+    bool contains(int x) const{
+        const auto& b=bucket[index(x)];
+        return find(b.begin(),b.end(),x)!=b.end();
+    }
+    bool insert(int x){
+        if(contains(x)) return false;
+        bucket[index(x)].push_front(x);
+        return true;
+    }
+    bool erase(int x){
+        auto& b=bucket[index(x)];
+        auto p=find(b.begin(),b.end(),x);
+        if(p==b.end()) return false;
+        b.erase(p);
+        return true;
+    }
+};
+```
+
+同样删掉 21，桶内剩下 28 和 14，中间没有探测路径需要维护，所以无需已删除标志。若桶内有 k 个元素，查找、查重插入和删除最坏为 \(O(k+1)\)。若已知结点迭代器，单独执行链表删除只需 \(O(1)\)。

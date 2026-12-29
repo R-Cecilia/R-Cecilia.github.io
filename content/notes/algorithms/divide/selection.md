@@ -6,7 +6,7 @@ weight: 6
 status: learned
 draft: false
 date: '2026-12-15T21:46:44+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 relations: ["/notes/algorithms/sorting/quick/"]
 ---
 # 线性时间选择
@@ -134,3 +134,37 @@ T(n)\le T(\lceil n/5\rceil)+T(7n/10+O(1))+O(n)
 两个子问题的规模之和约为 \(9n/10\)，逐层开销按几何级数下降，总时间为 \(O(n)\)。如果用它选出精确中位数作为快排枢轴，最坏也能达到 \(O(n\log n)\)，但选枢轴的常数开销会变大。
 
 随机选择的平均分析还可以更严谨一些。互异元素中均匀随机选枢轴，落在中间一半排名的概率约为一半，平均约两次就能把剩余规模降到原来的四分之三以内。因此期望工作量可用 \(n+3n/4+(3/4)^2n+\cdots\) 的常数倍估计。
+
+## 4 怎样把每组的中位数集中起来？
+
+每组排好序后，把中间元素和当前区间前面的一个位置交换。第一组放到 l，第二组放到 l+1。这样所有组的中位数恰好占据一段连续区间，不需要另外开数组。
+
+下面区间为左闭右开，k 从 1 开始，要求 \(1\le k\le r-l\)。沿用课件的 75 作为小规模分界，小区间直接排序。分界值只影响常数和推导时对尾组的处理。
+
+```C++
+int Select(vector<int>& a,int l,int r,int k){
+    if(r-l<=75){
+        sort(a.begin()+l,a.begin()+r);
+        return a[l+k-1];
+    }
+    int m=0;
+    for(int i=l;i<r;i+=5){
+        int end=min(i+5,r);
+        sort(a.begin()+i,a.begin()+end);
+        swap(a[l+m],a[i+(end-i)/2]);
+        ++m;
+    }
+    int pivot=Select(a,l,l+m,(m+1)/2);
+    int lt=l,i=l,gt=r;
+    while(i<gt){
+        if(a[i]<pivot) swap(a[i++],a[lt++]);
+        else if(a[i]>pivot) swap(a[i],a[--gt]);
+        else ++i;
+    }
+    if(k<=lt-l) return Select(a,l,lt,k);
+    if(k<=gt-l) return pivot;
+    return Select(a,gt,r,k-(gt-l));
+}
+```
+
+划分后小于 pivot 的元素有 `lt-l` 个，等于 pivot 的有 `gt-lt` 个。去右边时两段都要扣掉。交换到右边时 i 不增加，因为刚换回来的值还没有分类。算法会改变原数组的排列。

@@ -6,7 +6,7 @@ weight: 3
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 relations: ["/notes/algorithms/dp/optimal-bst/"]
 ---
 # 二叉排序树
@@ -87,3 +87,36 @@ bool Erase(BST*& p,int x){
 查找、插入和删除均为 \(O(h)\)。同一组关键字按不同次序插入，树形可能不同。高度按边数计最小为 \(\lfloor\log_2 n\rfloor\)，最大为 \(n-1\)。递增输入会退化成单链，逐个插入建树要 \(O(n^2)\)。
 
 固定互异关键字后，中序序列已经确定，每种二叉树形态对应一棵二叉排序树，数量是卡特兰数。要控制最坏查找时间，就需要限制树高。
+
+## 4 非递归删除
+
+递归版用引用修改子树根。非递归版可以记录“哪个指针指向当前结点”。一开始是根指针的地址，往左走就改为左孩子指针的地址，往右走同理。
+
+```C++
+bool EraseIterative(BST*& root,int x){
+    BST** link=&root;
+    while(*link && (*link)->key!=x){
+        BST* p=*link;
+        link=x<p->key?&p->left:&p->right;
+    }
+    if(!*link) return false;
+    BST* p=*link;
+    if(p->left && p->right){
+        link=&p->left;
+        while((*link)->right) link=&(*link)->right;
+        p->key=(*link)->key;
+        p=*link; // 真正要释放的是前驱
+    }
+    *link=p->left?p->left:p->right;
+    delete p;
+    return true;
+}
+```
+
+分三种情况看最后一次赋值：
+
+- 删除根且只有右孩子，link 仍指向 root，直接让 root 接管右子树。
+- 前驱就是左孩子，link 指向原根的 left，要把前驱自己的左孩子接到这个位置。
+- 前驱在更深处，link 指向前驱双亲的 right。前驱没有右孩子，但可能有左孩子，不能直接置空。
+
+例如按 8、4、10、6、5 建树，删除 8，前驱为 6，它还有左孩子 5。新根的值变成 6，4 的右孩子变成 5。查找和找前驱都沿树向下，时间为 \(O(h)\)，额外空间为 \(O(1)\)。

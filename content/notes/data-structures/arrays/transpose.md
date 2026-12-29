@@ -6,7 +6,7 @@ weight: 2
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 relations: ["/notes/data-structures/graph/storage/"]
 ---
 # 稀疏矩阵的快速转置
@@ -70,3 +70,23 @@ Matrix FastTranspose(const Matrix& a){
 例如 5 先放到下标 1，随后 `cpot[1]` 变为 2，7 就写在它后面。原表按行扫描，同一列中的行号递增，所以转置后同一行中的列号也是递增的。
 
 两次扫描三元组，另外按列计数和求起点，总时间 \(O(n+t)\)，除结果外辅助空间 \(O(n)\)。即使某一列全为 0，也要为这一列计算起点。
+
+## 4 普通转置的代码
+
+沿用前面的 Matrix 和 Triple。普通转置先固定原矩阵的列号 j，在三元组表里按原顺序挑出属于这一列的项。
+
+```C++
+Matrix Transpose(const Matrix& a){
+    Matrix b{a.cols,a.rows,{}};
+    if(a.data.empty()) return b;
+    b.data.reserve(a.data.size());
+    for(int j=0;j<a.cols;j++)
+        for(auto x:a.data)
+            if(x.j==j) b.data.push_back({j,x.i,x.value});
+    return b;
+}
+```
+
+上例有 4 列、4 项。处理第 0 列找到 3，第 1 列依次找到 5、7，第 2 列扫描了一遍却没有输出，第 3 列找到 2。共判断 16 次列号。快速转置把“现在轮到哪一列”改为“这一项应该放到哪里”，因此不必为每列重新扫描。
+
+两种算法都要求原表按行优先排列。即使输入是全零矩阵，也要交换行列数。例如 \(3\times4\) 的全零矩阵转置后为 \(4\times3\)，三元组表仍为空。

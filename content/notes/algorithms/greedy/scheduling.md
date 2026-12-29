@@ -6,7 +6,7 @@ weight: 5
 status: learned
 draft: false
 date: '2026-12-15T21:46:51+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 ---
 # 多机调度问题
 
@@ -106,3 +106,29 @@ T=\max(T_1,T_2,T_3)
 | M3 | 5、6、3、1 | 17 |
 
 总时间取最大值 17。所有作业共需 50 个时间单位，三台机器至少需要 \(\lceil50/3\rceil=17\)，所以这次恰好达到最优。一般情况下最长处理时间优先是近似算法。当作业数不超过机器数时，每台机器至多分一个，工期就是最长作业的时间。
+
+## 5 怎样快速找到最早空闲的机器？
+
+假定机器相同，每个作业可以放到任一台机器上，开始后不能中断，也不能拆给两台机器共同执行。每次扫描 m 台机器寻找最小负载需要 \(O(m)\)。把机器按完成时间放入小顶堆，堆顶就是下一台可用的机器。
+
+```C++
+long long Schedule(vector<int> jobs,int m){
+    if(m<=0) return -1;
+    if(jobs.empty()) return 0;
+    if(jobs.size()<=size_t(m))
+        return *max_element(jobs.begin(),jobs.end());
+    sort(jobs.begin(),jobs.end(),greater<int>());
+    priority_queue<long long,vector<long long>,greater<long long>> q;
+    for(int i=0;i<m;i++) q.push(0);
+    long long finish=0;
+    for(int t:jobs){
+        long long end=q.top()+t;
+        q.pop();
+        q.push(end);
+        finish=max(finish,end);
+    }
+    return finish;
+}
+```
+
+假设处理时间非负。作业多于机器时，排序需要 \(O(n\log n)\)，每次更新堆需要 \(O(\log(m+1))\)，总时间为 \(O(n\log n)\)。作业不超过机器时，分配规则可以直接确定，若还要从未排序的输入求出最长时间，仍需 \(O(n)\) 扫描。

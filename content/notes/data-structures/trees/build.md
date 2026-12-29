@@ -2,14 +2,16 @@
 title: 二叉树的建立、重构和遍历应用
 description: 根据遍历序列确定子树，递归求深度、统计结点、交换和复制。
 keywords: []
-weight: 3
+weight: 4
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 relations: ["/notes/algorithms/search/bst/"]
 ---
 # 二叉树的建立、重构和遍历应用
+
+以下函数沿用[二叉链表](/notes/data-structures/trees/operations/)中的 TreeNode。建好的树用 DestroyBiTree 释放。
 
 ## 1 带空标记的先序序列
 
@@ -90,3 +92,57 @@ C_0=1,\qquad C_n=\sum_{i=0}^{n-1}C_i C_{n-1-i}
 =\frac1{n+1}\binom{2n}{n}
 \]
 这是卡特兰数。空树算一种，所以 \(C_3=2+1+2=5\)。固定互异关键字的中序次序，二叉排序树也有这么多种形态。
+
+## 5 由中序和后序还原，再侧向打印
+
+已知中序 DBGEACF、后序 DGEBFCA。最后的 A 是根，中序中 A 左边 DBGE 有 4 个结点，右边 CF 有 2 个。相应的后序拆成 DGEB、FC 和 A。左子树根为 B，右子树根为 C。继续拆分，得到先序 **ABDEGCF**。
+
+```text
+       A
+      / \
+     B   C
+    / \   \
+   D   E   F
+      /
+     G
+```
+
+下面假设序列合法且结点值互异。pos 用中序预处理，初值 k 为后序长度减 1，区间为左闭右开。
+
+```C++
+TreeNode* FromPost(const string& post,int& k,int l,int r,
+                   const unordered_map<char,int>& pos){
+    if(l==r) return nullptr;
+    char c=post[k--];
+    int m=pos.at(c);
+    TreeNode* p=new TreeNode{c};
+    p->right=FromPost(post,k,m+1,r,pos);
+    p->left=FromPost(post,k,l,m,pos);
+    return p;
+}
+void PrintBiTree(TreeNode* p,int level=0){
+    if(!p) return;
+    PrintBiTree(p->right,level+1);
+    cout<<string(4*level,' ')<<p->data<<'\n';
+    PrintBiTree(p->left,level+1);
+}
+int LeafCount(TreeNode* p){
+    if(!p) return 0;
+    if(!p->left && !p->right) return 1;
+    return LeafCount(p->left)+LeafCount(p->right);
+}
+```
+
+输出顺序为右、根、左。把屏幕左侧当树根，越往右层次越深。
+
+```text
+        F
+    C
+A
+        E
+            G
+    B
+        D
+```
+
+叶子为 D、G、F，共 3 个。这里不能直接用完全二叉树的公式，因为 C 缺左孩子却有右孩子。

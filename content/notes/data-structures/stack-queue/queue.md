@@ -6,7 +6,7 @@ weight: 3
 status: learned
 draft: false
 date: '2026-12-26T14:13:07+08:00'
-lastmod: '2026-12-26T14:13:07+08:00'
+lastmod: '2026-12-26T14:48:22+08:00'
 relations: ["/notes/data-structures/graph/traversal/"]
 ---
 # 链队列和循环队列
@@ -85,3 +85,71 @@ struct CircleQueue{
 打印缓冲区可以协调 CPU 和打印机的速度，多用户竞争资源时可以按到达次序服务，离散事件模拟可以用队列保存等待的顾客。
 
 STL 的 `queue<int> q` 用 `push` 入队，`front` 和 `back` 取队头和队尾，`pop` 出队，`empty` 判空，`size` 求长度。若把队列元素全部依次出队压栈，再依次弹栈入队，原队列就被逆置了。
+
+## 4 链队列的其他基本操作
+
+写下 `LinkQueue q;` 时，前面结构体中的初始值会创建头结点，并把 rear 也指向它。`q.push(x)` 对应 EnQueue，`q.pop(x)` 对应 DeQueue。下面补齐只读操作和清空操作。
+
+```C++
+bool QueueEmpty(const LinkQueue& q){ return q.front==q.rear; }
+bool GetHead(const LinkQueue& q,int& e){
+    if(QueueEmpty(q)) return false;
+    e=q.front->next->data;
+    return true;
+}
+int QueueLength(const LinkQueue& q){
+    int n=0;
+    for(auto p=q.front->next;p;p=p->next) ++n;
+    return n;
+}
+void QueueTraverse(const LinkQueue& q,void (*visit)(int)){
+    for(auto p=q.front->next;p;p=p->next) visit(p->data);
+}
+void ClearQueue(LinkQueue& q){
+    int e;
+    while(q.pop(e)){}
+}
+```
+
+例如队列中只有 6，`GetHead(q,e)` 后 front 和 rear 都没变，`q.pop(e)` 后 rear 回到头结点。`ClearQueue` 调用的也是这个出队操作，不用再单独修复尾指针。局部变量离开作用域时由 `LinkQueue` 的析构函数完成 DestroyQueue，手工提前释放头结点会造成重复释放。
+
+## 5 循环队列怎样遍历？
+
+初始化用 `CircleQueue q;`，front 和 rear 均为 0。`q.size()` 已经能求队长。遍历时从 front 出发，每次对数组长度取模，到 rear 前停止。
+
+```C++
+bool QueueEmpty(const CircleQueue& q){ return q.front==q.rear; }
+bool QueueFull(const CircleQueue& q){
+    return (q.rear+1)%q.m==q.front;
+}
+bool GetHead(const CircleQueue& q,int& e){
+    if(QueueEmpty(q)) return false;
+    e=q.a[q.front];
+    return true;
+}
+void QueueTraverse(const CircleQueue& q,void (*visit)(int)){
+    for(int i=q.front;i!=q.rear;i=(i+1)%q.m) visit(q.a[i]);
+}
+void ClearQueue(CircleQueue& q){ q.front=q.rear=0; }
+```
+
+用长度为 6 的数组依次入队 1 到 5，此时队满。出队两次，再入队 6、7：
+
+```text
+下标       0  1  2  3  4  5
+数组       7  ·  3  4  5  6
+              ↑  ↑
+            rear front
+访问顺序   2 → 3 → 4 → 5 → 0
+```
+
+队头是 3，队尾元素是 7，rear 指向的 1 号位置不属于队列。下标 1 还可能保留旧值 2，这不影响判空判满。若用 `i<rear` 作循环条件，连第一个元素也访问不到。
+
+| 操作 | 循环队列 | 链队列 |
+| --- | --- | --- |
+| 判空、入队、出队、读队头 | \(O(1)\) | \(O(1)\) |
+| 求长度、清空 | \(O(1)\) | \(O(n)\)，未保存队长 |
+| 遍历 | \(O(n)\) | \(O(n)\) |
+| 销毁 | 内嵌数组随对象释放 | 逐个释放结点和头结点，\(O(n)\) |
+
+`queue<int>` 默认也用 deque。队尾插入用 push_back，队头删除用 pop_front，所以还可以写 `queue<int,list<int>>`。vector 没有 pop_front，不能直接作为这种队列的底层容器。queue 同样没有公开迭代器。
